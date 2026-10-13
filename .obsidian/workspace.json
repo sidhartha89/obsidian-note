@@ -11,12 +11,13 @@
             "id": "5482a560b2eb4080",
             "type": "leaf",
             "state": {
-              "type": "image",
+              "type": "bases",
               "state": {
-                "file": "X/Media/AOC.png"
+                "file": "Index & Bases/Bases/Media.base",
+                "viewName": "Images (Table)"
               },
-              "icon": "lucide-image",
-              "title": "AOC"
+              "icon": "lucide-layout-grid",
+              "title": "Media"
             }
           }
         ]
@@ -145,7 +146,7 @@
             "state": {
               "type": "localgraph",
               "state": {
-                "file": "X/Media/AOC.png",
+                "file": "Index & Bases/Bases/Media.base",
                 "options": {
                   "collapse-filter": true,
                   "search": "",
@@ -173,7 +174,7 @@
                 }
               },
               "icon": "lucide-git-fork",
-              "title": "Graph of AOC"
+              "title": "Graph of Media"
             }
           },
           {
@@ -262,6 +263,7 @@
   },
   "active": "5482a560b2eb4080",
   "lastOpenFiles": [
+    "X/Media/AOC.png",
     "INDEX.md",
     "Index & Bases/Maps & Boards/+_CANVAS-MENTORIA.CARLOS.canvas",
     "Index & Bases/Maps & Boards/+_CANVAS-Fluxograma-de-decisoes-de-anuncios.canvas",
@@ -270,7 +272,6 @@
     "mapa-pkm.canvas",
     "Não confirmado 72779.crdownload",
     "+/+_CANVAS_AOC 1.canvas",
-    "X/Media/AOC.png",
     "Não confirmado 718184.crdownload",
     "Index & Bases/Maps & Boards/Pipeline_Producao_YouTube.canvas",
     "Index & Bases/Maps & Boards/Write Map.md",

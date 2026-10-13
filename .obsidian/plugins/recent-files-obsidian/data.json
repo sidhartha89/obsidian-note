@@ -1,6 +1,10 @@
 {
   "recentFiles": [
     {
+      "basename": "Media",
+      "path": "Index & Bases/Bases/Media.base"
+    },
+    {
       "basename": "AOC",
       "path": "X/Media/AOC.png"
     },
@@ -63,10 +67,6 @@
     {
       "basename": "Memos",
       "path": "Index & Bases/Bases/Memos.base"
-    },
-    {
-      "basename": "Media",
-      "path": "Index & Bases/Bases/Media.base"
     },
     {
       "basename": "Knowlegde",
