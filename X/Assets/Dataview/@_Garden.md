@@ -1,16 +1,16 @@
 🫘Seed | 🌱 Plant | ☘️ Cultivate 	🪴 Repot | 🍄 Question | 💦 Revitalize | 🍁 Revisit
 ~~~dataviewjs
 //-----------------------------------------------------
-// CONFIGURAÇÃO — GARDEN
+// CONFIGURATION — GARDEN
 //-----------------------------------------------------
 
 const PRIORITY = [
-  { maxDays: 0.042,    icon: "⚡", color: "#38bdf8" },  // < 1 hora
-  { maxDays: 1,        icon: "🟢", color: "#4ade80" },  // até 1 dia
-  { maxDays: 7,        icon: "🟡", color: "#facc15" },  // até 7 dias
-  { maxDays: 30,       icon: "🟠", color: "#fb923c" },  // até 30 dias
-  { maxDays: 90,       icon: "🔴", color: "#f87171" },  // até 90 dias
-  { maxDays: Infinity, icon: "💀", color: "#e879f9" },  // > 90 dias
+  { maxDays: 0.042,    icon: "⚡", color: "#38bdf8" },  // < 1 hour
+  { maxDays: 1,        icon: "🟢", color: "#4ade80" },  // up to 1 day
+  { maxDays: 7,        icon: "🟡", color: "#facc15" },  // up to 7 days
+  { maxDays: 30,       icon: "🟠", color: "#fb923c" },  // up to 30 days
+  { maxDays: 90,       icon: "🔴", color: "#f87171" },  // up to 90 days
+  { maxDays: Infinity, icon: "💀", color: "#e879f9" },  // > 90 days
 ];
 
 const GARDEN_ICONS = {
@@ -24,7 +24,7 @@ const GARDEN_ICONS = {
 };
 
 //-----------------------------------------------------
-// FUNÇÕES AUXILIARES
+// HELPER FUNCTIONS
 //-----------------------------------------------------
 function getAgeDays(data) {
   if (!data) return null;
@@ -35,32 +35,32 @@ function getPriority(data) {
   const age = getAgeDays(data);
   return PRIORITY.find(p => age <= p.maxDays) || PRIORITY.at(-1);
 }
-function formatarIdade(data) {
+function formatAge(data) {
   if (!data) return "—";
   const min = (Date.now() - data.toJSDate().getTime()) / 6e4;
-  if (min < 1)    return "agora";
+  if (min < 1)    return "now";
   if (min < 60)   return `${min | 0}min`;
   if (min < 1440) return `${(min / 60) | 0}h`;
-  const dias = min / 1440;
-  if (dias < 30)  return `${dias | 0}d`;
-  const meses = dias / 30.44;
-  if (meses < 12) return `${meses | 0}m`;
-  return `${(meses / 12) | 0}a`;
+  const days = min / 1440;
+  if (days < 30)  return `${days | 0}d`;
+  const months = days / 30.44;
+  if (months < 12) return `${months | 0}m`;
+  return `${(months / 12) | 0}a`;
 }
-function formatarExato(data) {
+function formatExact(data) {
   if (!data) return "";
-  const dias = getAgeDays(data);
-  if (dias < 1) {
-    const h = (dias * 24) | 0;
-    const m = ((dias * 1440) % 60) | 0;
-    return h > 0 ? `${h}h ${m}min atrás` : `${m}min atrás`;
+  const days = getAgeDays(data);
+  if (days < 1) {
+    const h = (days * 24) | 0;
+    const m = ((days * 1440) % 60) | 0;
+    return h > 0 ? `${h}h ${m}min ago` : `${m}min ago`;
   }
-  if (dias < 2)  return `${(dias * 24) | 0}h atrás`;
-  if (dias < 30) return `${dias | 0} dias atrás`;
-  const meses = dias / 30.44;
-  if (meses < 12) return `${meses | 0} ${meses < 2 ? "mês" : "meses"} atrás`;
-  const anos = meses / 12;
-  return `${anos | 0} ${anos < 2 ? "ano" : "anos"} atrás`;
+  if (days < 2)  return `${(days * 24) | 0}h ago`;
+  if (days < 30) return `${days | 0} days ago`;
+  const months = days / 30.44;
+  if (months < 12) return `${months | 0} ${months < 2 ? "month" : "months"} ago`;
+  const years = months / 12;
+  return `${years | 0} ${years < 2 ? "year" : "years"} ago`;
 }
 function getGardenIcon(tags) {
   if (!tags) return "";
@@ -83,11 +83,10 @@ function getGardenTags(tags) {
 }
 
 //-----------------------------------------------------
-// COLETA
+// COLLECTION
 //-----------------------------------------------------
 const pages = dv.pages("#garden")
   .where(p =>
-    !p.file.path.includes("30 Knowlegde/35 Recources/Ideaverse Pro 2") &&
     !p.file.path.includes("System") &&
     !p.file.name.includes("Master Key (Garden Tags)")
   )
@@ -126,8 +125,8 @@ root.appendChild(header);
 
 pages.array().forEach(p => {
   const prio   = getPriority(p.file.mtime);
-  const curto  = formatarIdade(p.file.mtime);
-  const exato  = formatarExato(p.file.mtime);
+  const shortAge = formatAge(p.file.mtime);
+  const exact  = formatExact(p.file.mtime);
   const prefix = getGardenIcon(p.file.tags);
   const tagStr = getGardenTags(p.file.tags);
   const folder = getFolderLabel(p);
@@ -172,7 +171,7 @@ pages.array().forEach(p => {
   colFolder.textContent = folder;
 
   const colTime = document.createElement("span");
-  colTime.title = exato;
+  colTime.title = exact;
   colTime.style.cssText = `
     text-align: right;
     white-space: nowrap;
@@ -181,7 +180,7 @@ pages.array().forEach(p => {
     font-weight: 600;
     font-variant-numeric: tabular-nums;
   `;
-  colTime.textContent = `${prio.icon} ${curto}`;
+  colTime.textContent = `${prio.icon} ${shortAge}`;
 
   row.append(colNote, colTags, colFolder, colTime);
   root.appendChild(row);
@@ -189,7 +188,6 @@ pages.array().forEach(p => {
 
 const footer = document.createElement("div");
 footer.style.cssText = "margin-top:8px;text-align:right;color:#484f58;font-size:.75rem";
-footer.textContent = `${pages.length} nota${pages.length !== 1 ? "s" : ""}`;
+footer.textContent = `${pages.length} note${pages.length !== 1 ? "s" : ""}`;
 root.appendChild(footer);
 ~~~
-

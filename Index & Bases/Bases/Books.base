@@ -4,7 +4,7 @@ filters:
 formulas:
   folder_list: |-
     [
-      ["Knowlegde/36 Books",  "📚"],
+      ["Knowlegde/03 Books",  "📚"],
       ["/",                   "🏡"]
     ]
   check_folders: formula.folder_list.filter(file.folder.contains(value[0]))[0]
@@ -37,7 +37,7 @@ views:
       - author
       - status
       - rating
-      - genre
+      - genres
       - formula.C.Time
       - file.backlinks
     sort:
@@ -90,11 +90,12 @@ views:
       or:
         - status == "to-read"
         - status == "backlog"
+        - status == "unread"
     order:
       - formula.✨
       - file.name
       - author
-      - genre
+      - genres
     sort:
       - property: file.name
         direction: ASC

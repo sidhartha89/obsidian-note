@@ -1,6 +1,6 @@
 
 ```dataviewjs
-// ── CONFIGURAÇÃO DO INTERVALO ──────────────────────────────────────────
+// ── RANGE CONFIGURATION ────────────────────────────────────────────────
 const startDate = moment("2026-<% tp.system.prompt("Start Date - (MM-DD)")%>", "YYYY-MM-DD");
 const endDate   = moment("2026-<% tp.system.prompt("End Date - (MM-DD)")%>", "YYYY-MM-DD");
 
@@ -126,7 +126,7 @@ letter-spacing:0.3px;
 
 hdr.innerHTML =
 `<span>📋 capture log · ${startDate.format("DD/MM/YY")} → ${endDate.format("DD/MM/YY")}</span>
-<span>${totalEntries} registros · ${days.length}d</span>`;
+<span>${totalEntries} entries · ${days.length}d</span>`;
 
 root.appendChild(hdr);
 
@@ -140,7 +140,7 @@ if (days.length === 0) {
   padding:6px 0;
   `;
 
-  empty.textContent = "nenhum registro no período.";
+  empty.textContent = "no entries in this period.";
 
   root.appendChild(empty);
 
@@ -261,7 +261,7 @@ if (days.length === 0) {
       rightGroup.appendChild(pomWrap);
     }
 
-    // Mood (sempre último)
+    // Mood (always last)
 
     if (day.mood && MOOD_EMOJI[day.mood]) {
 

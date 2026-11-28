@@ -9,15 +9,15 @@ link: https://pdworkman.com/write-book-with-obsidian/
 - To Do list – for tracking tasks to be done at each stage of writing – global tasks, queries for open and finished checkboxes, tasks to be completed before finalizing the book
 
 ```
-📚 ProjetoLivro/
+📚 BookProject/
   |- 00 Ideas/
-  |     |- Seeds (ideias soltas)
-  |     |- Worldbuilding Core (conceitos fundamentais)
-  |     |- Themes (temas, motivos, mensagens)
-  |     |- Plot Experiments (possíveis cenas, conflitos, twists)
+  |     |- Seeds (loose ideas)
+  |     |- Worldbuilding Core (fundamental concepts)
+  |     |- Themes (themes, motifs, messages)
+  |     |- Plot Experiments (possible scenes, conflicts, twists)
   |
   |- 01 Characters/
-  |     |- Main (protagonistas e antagonistas principais)
+  |     |- Main (main protagonists and antagonists)
   |     |- Supporting
   |     |- Factions & Groups
   |     |- Character Arcs
@@ -25,41 +25,41 @@ link: https://pdworkman.com/write-book-with-obsidian/
   |- 02 Places/
   |     |- Countries & Regions
   |     |- Cities & Towns
-  |     |- Specific Locations (ruas, prédios, interiores)
+  |     |- Specific Locations (streets, buildings, interiors)
   |     |- Maps & Spatial Relations
   |
   |- 03 Things/
   |     |- Objects
-  |     |- Technology / Magia
-  |     |- Cultura (moedas, roupas, comida)
-  |     |- Artefatos Importantes
+  |     |- Technology / Magic
+  |     |- Culture (coins, clothes, food)
+  |     |- Important Artifacts
   |
   |- 04 Lore & History/
-  |     |- Timeline Geral
-  |     |- Eventos Importantes
-  |     |- Mitos, religiões, lendas
-  |     |- Sociedades & Estruturas políticas
+  |     |- General Timeline
+  |     |- Important Events
+  |     |- Myths, religions, legends
+  |     |- Societies & Political Structures
   |
   |- 05 Plot/
-  |     |- Outline Geral
-  |     |- Estrutura por Ato (Ato I, II, III)
-  |     |- Capítulos (1, 2, 3…)
+  |     |- General Outline
+  |     |- Act Structure (Act I, II, III)
+  |     |- Chapters (1, 2, 3…)
   |     |- B-Stories / Subplots
   |
   |- 06 Writing/
-  |     |- Drafts (rascunhos)
-  |     |- Scenes (cenas soltas)
-  |     |- Dialogue Bank (conversas que você quer guardar)
-  |     |- Style Notes (voz, ritmo, tom)
+  |     |- Drafts
+  |     |- Scenes (loose scenes)
+  |     |- Dialogue Bank (conversations you want to keep)
+  |     |- Style Notes (voice, rhythm, tone)
   |
   |- 07 References/
-  |     |- Pesquisa (artigos, vídeos, conceitos)
-  |     |- Glossário
-  |     |- Inspirações
+  |     |- Research (articles, videos, concepts)
+  |     |- Glossary
+  |     |- Inspirations
   |
   |- 08 Meta/
-        |- Checklist de consistência
-        |- Lista de perguntas em aberto
-        |- Log de decisões criativas
+        |- Consistency checklist
+        |- List of open questions
+        |- Creative decisions log
 
 ```

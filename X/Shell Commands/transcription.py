@@ -1,22 +1,22 @@
-import time
-import wave
-import numpy as np
-import whisper
-from pathlib import Path
+import os
 import subprocess
 import tempfile
+import time
+import wave
+from pathlib import Path
+
+import numpy as np
+import whisper
 
 
-
-CAMINHO_AUDIOS = Path("/home/val/Músicas/d/")
-PESSOA = "jhee"  # Nome da pessoa associada aos áudios (ex: 'Henrique'): ").strip() or "Pessoa"
-
-MODEL = "medium"    # 🤖 Modelo Whisper (ex: tiny, base, small, medium): ").strip() or "medium"
+AUDIO_PATH = Path(os.environ.get("AUDIO_PATH", Path.home() / "Music"))
+PERSON = "Speaker"  # Name associated with the audio files.
+MODEL = "medium"    # Whisper model: tiny, base, small, medium, or large.
 
 
-def listar_audios_recursivo(pasta: Path):
-    exts = {'.mp3', '.wav', '.ogg', '.opus', '.m4a', '.mp4', '.flac'}
-    return [p for p in pasta.rglob("*") if p.suffix.lower() in exts]
+def list_audio_files(folder: Path):
+    extensions = {".mp3", ".wav", ".ogg", ".opus", ".m4a", ".mp4", ".flac"}
+    return [p for p in folder.rglob("*") if p.suffix.lower() in extensions]
 
 
 def has_audio_stream(path: Path) -> bool:
@@ -28,14 +28,14 @@ def has_audio_stream(path: Path) -> bool:
             capture_output=True, text=True
         )
         return "codec_type=audio" in result.stdout
-    except:
+    except Exception:
         return False
 
 
-def converter_para_wav(arquivo: Path) -> Path:
-    temp_file = Path(tempfile.gettempdir()) / f"{arquivo.stem}.wav"
+def convert_to_wav(audio_file: Path) -> Path:
+    temp_file = Path(tempfile.gettempdir()) / f"{audio_file.stem}.wav"
     cmd = [
-        "ffmpeg", "-y", "-i", str(arquivo),
+        "ffmpeg", "-y", "-i", str(audio_file),
         "-ac", "1", "-ar", "16000",
         "-vn",
         str(temp_file)
@@ -44,76 +44,69 @@ def converter_para_wav(arquivo: Path) -> Path:
     return temp_file
 
 
-def wav_valido(wav_path: Path) -> bool:
+def is_valid_wav(wav_path: Path) -> bool:
     try:
         with wave.open(str(wav_path), "rb") as wav:
-            nframes = wav.getnframes()
+            frame_count = wav.getnframes()
             rate = wav.getframerate()
-            dur = nframes / float(rate)
+            duration = frame_count / float(rate)
 
-            if dur < 0.2:
+            if duration < 0.2:
                 return False
 
-            audio = np.frombuffer(wav.readframes(nframes), dtype=np.int16)
+            audio = np.frombuffer(wav.readframes(frame_count), dtype=np.int16)
             if np.all(audio == 0):
                 return False
 
         return True
 
-    except:
+    except Exception:
         return False
 
 
-def transcrever_audio(caminho_audio, modelo):
-    wav_temp = converter_para_wav(caminho_audio)
+def transcribe_audio(audio_path, model):
+    wav_temp = convert_to_wav(audio_path)
 
-    if not wav_valido(wav_temp):
-        # print("❌ Áudio inválido/silencioso → ignorado.")
+    if not is_valid_wav(wav_temp):
         return None
 
     try:
-        inicio = time.time()
-        resultado = modelo.transcribe(str(wav_temp), fp16=False)
-        #print(f"✔️ Finalizado em {time.time() - inicio:.2f}s")
-        return resultado["text"].strip()
-    except Exception as e:
-        #print(f"❌ Erro: {e}")
+        start = time.time()
+        result = model.transcribe(str(wav_temp), fp16=False)
+        return result["text"].strip()
+    except Exception:
         return None
 
 
-def processar_todos_audios():
-    caminho_audios = CAMINHO_AUDIOS
-    modelo_nome = MODEL
+def process_all_audio():
+    audio_folder = AUDIO_PATH
+    model_name = MODEL
 
-    audios = listar_audios_recursivo(caminho_audios)
-    total = len(audios)
-    # print(f"\n📥 {total} arquivos encontrados (recursivo).")
+    audio_files = list_audio_files(audio_folder)
+    total = len(audio_files)
 
-    modelo = whisper.load_model(modelo_nome)
-    # print("Modelo carregado.")
+    model = whisper.load_model(model_name)
 
-    grupos = {}
-    for audio in audios:
-        rel = audio.parent.relative_to(caminho_audios)
-        grupos.setdefault(str(rel), []).append(audio)
+    groups = {}
+    for audio in audio_files:
+        rel = audio.parent.relative_to(audio_folder)
+        groups.setdefault(str(rel), []).append(audio)
 
-    contador = 0
+    counter = 0
 
-    for pasta, arquivos in sorted(grupos.items()):
-        arquivos_ordenados = sorted(arquivos, key=lambda a: a.name.lower())
+    for folder, files in sorted(groups.items()):
+        ordered_files = sorted(files, key=lambda a: a.name.lower())
 
-        print(f"- 🔊 {PESSOA} \n")
+        print(f"- 🔊 {PERSON} \n")
 
-        for audio in arquivos_ordenados:
-            contador += 1
-            # print(f"\n({contador}/{total}) ▶️ Transcrevendo: {audio.name}")
+        for audio in ordered_files:
+            counter += 1
+            text = transcribe_audio(audio, model)
 
-            texto = transcrever_audio(audio, modelo)
-
-            if texto:
+            if text:
                 print(f"- audio {audio.name}")
-                print(f"   - {texto}")
+                print(f"   - {text}")
 
 
 if __name__ == "__main__":
-    processar_todos_audios()
+    process_all_audio()

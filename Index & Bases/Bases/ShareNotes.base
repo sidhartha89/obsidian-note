@@ -5,7 +5,7 @@ formulas:
   Mtime: file.mtime.relative()
 views:
   - type: table
-    name: Tabela
+    name: Table
     order:
       - dateCreated
       - file.name

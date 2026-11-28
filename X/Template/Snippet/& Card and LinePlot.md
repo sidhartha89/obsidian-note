@@ -1,5 +1,5 @@
 ```dataviewjs
-// ── CONFIGURAÇÃO DO INTERVALO ──────────────────────────────────────────
+// ── RANGE CONFIGURATION ────────────────────────────────────────────────
 const startDate = moment("2026-<% tp.system.prompt("Start Date - (MM-DD)")%>", "YYYY-MM-DD");
 const endDate   = moment("2026-<% tp.system.prompt("End Date - (MM-DD)")%>", "YYYY-MM-DD");
 
@@ -7,9 +7,9 @@ const SCALE  = { "😄 – Happy":5, "🙂 – Neutral":4, "😐 – Meh":3, "�
 const COLORS = { 5:'#0284c7', 4:'#6366f1', 3:'#7c3aed', 2:'#db2777', 1:'#dc2626' };
 const EMOJIS = { 5:'😄', 4:'🙂', 3:'😐', 2:'😞', 1:'😠' };
 const CATS   = [
-  {icon:"💡",name:"Ideia"},  {icon:"⭐",name:"Algo bom"}, {icon:"😴",name:"Evento"},
-  {icon:"💀",name:"Puts"},   {icon:"🌱",name:"Motivação"},{icon:"💩",name:"Cagada"},
-  {icon:"❓",name:"???"},    {icon:"🧭",name:"Intenção"}, {icon:"💬",name:"Gratidão"},
+  {icon:"💡",name:"Idea"},   {icon:"⭐",name:"Something good"}, {icon:"😴",name:"Event"},
+  {icon:"💀",name:"Dang"},   {icon:"🌱",name:"Motivation"},{icon:"💩",name:"Screw-up"},
+  {icon:"❓",name:"???"},    {icon:"🧭",name:"Intention"}, {icon:"💬",name:"Gratitude"},
   {icon:"🍅",name:"Work"},   {icon:"🥤",name:"Break"}
 ];
 
@@ -69,7 +69,7 @@ const prevCombPct = Math.round((prev.avg/5)*60+(prev.consistency/100)*30+Math.mi
 const scoreDelta  = combinedPct - prevCombPct;
 
 const barColor  = combinedPct>=75?"#0284c7":combinedPct>=55?"#6366f1":combinedPct>=40?"#7c3aed":combinedPct>=25?"#db2777":"#dc2626";
-const barLabel  = combinedPct>=75?"ótimo":combinedPct>=55?"bom":combinedPct>=40?"regular":combinedPct>=25?"baixo":"crítico";
+const barLabel  = combinedPct>=75?"great":combinedPct>=55?"good":combinedPct>=40?"fair":combinedPct>=25?"low":"critical";
 const deltaLabel = scoreDelta>0?`+${scoreDelta}pts`:scoreDelta<0?`${scoreDelta}pts`:"=";
 const deltaColor = scoreDelta>0?"#0284c7":scoreDelta<0?"#dc2626":"rgba(0,0,0,0.25)";
 
@@ -99,10 +99,10 @@ const colB = document.createElement("div");
 colB.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:5px;flex:1;align-content:center;";
 const prevConsDiff = prev.consistency!=null ? cur.consistency-prev.consistency : null;
 [
-  { label:"consistência", value:`${cur.consistency}%`, sub:prevConsDiff!=null?absDiff(cur.consistency,prev.consistency,"pp"):"–", subColor:colorDiff(cur.consistency,prev.consistency) },
-  { label:"streak máx.",  value:`${cur.streakMax}d`,   sub:absDiff(cur.streakMax,prev.streakMax,"d"),                             subColor:colorDiff(cur.streakMax,prev.streakMax) },
-  { label:"melhor dia",   value:cur.bestDay?`${EMOJIS[cur.bestDay.v]} ${cur.bestDay.d.format("DD/MM")}`:"–",  sub:"", subColor:"#16a34a" },
-  { label:"pior dia",     value:cur.worstDay?`${EMOJIS[cur.worstDay.v]} ${cur.worstDay.d.format("DD/MM")}`:"–", sub:"", subColor:"#dc2626" },
+  { label:"consistency",  value:`${cur.consistency}%`, sub:prevConsDiff!=null?absDiff(cur.consistency,prev.consistency,"pp"):"–", subColor:colorDiff(cur.consistency,prev.consistency) },
+  { label:"max streak",   value:`${cur.streakMax}d`,   sub:absDiff(cur.streakMax,prev.streakMax,"d"),                             subColor:colorDiff(cur.streakMax,prev.streakMax) },
+  { label:"best day",     value:cur.bestDay?`${EMOJIS[cur.bestDay.v]} ${cur.bestDay.d.format("DD/MM")}`:"–",  sub:"", subColor:"#16a34a" },
+  { label:"worst day",    value:cur.worstDay?`${EMOJIS[cur.worstDay.v]} ${cur.worstDay.d.format("DD/MM")}`:"–", sub:"", subColor:"#dc2626" },
 ].forEach(m => {
   const c=document.createElement("div");
   c.style.cssText="border:1px solid rgba(0,0,0,0.08);border-radius:5px;padding:4px 7px;background:#fff;";
@@ -131,10 +131,10 @@ dv.container.appendChild(root);
 <br>
 
 ```dataviewjs
-// ── CONFIGURAÇÃO DO INTERVALO ──────────────────────────────────────────
+// ── RANGE CONFIGURATION ────────────────────────────────────────────────
 const startDate = moment("2026-<% tp.system.prompt("Start Date - (MM-DD)")%>", "YYYY-MM-DD");
 const endDate   = moment("2026-<% tp.system.prompt("End Date - (MM-DD)")%>", "YYYY-MM-DD");
-const defaultView = "chart"; // "chart" ou "calendar"
+const defaultView = "chart"; // "chart" or "calendar"
 
 const SCALE  = { "😄 – Happy":5, "🙂 – Neutral":4, "😐 – Meh":3, "😞 – Sad":2, "😠 – Frustrated":1 };
 const COLORS = { 5:'#38bdf8', 4:'#818cf8', 3:'#a78bfa', 2:'#f472b6', 1:'#f87171' };
@@ -151,7 +151,7 @@ const header=document.createElement("div"); header.style.cssText="display:flex;a
 const period=document.createElement("div"); period.style.cssText="font-size:0.68em;opacity:0.3;"; period.textContent=`${startDate.format("DD/MM")} → ${endDate.format("DD/MM/YYYY")}`; header.appendChild(period);
 const btnWrap=document.createElement("div"); btnWrap.style.cssText="display:flex;gap:4px;";
 const mkBtn=(label,active)=>{const btn=document.createElement("button");btn.textContent=label;btn.style.cssText=`padding:2px 9px;border:1px solid rgba(255,255,255,${active?'0.25':'0.08'});border-radius:20px;background:${active?'rgba(255,255,255,0.1)':'transparent'};color:#fff;cursor:pointer;font-size:0.7em;transition:all 0.15s;`;btn.onmouseenter=()=>{btn.style.borderColor='rgba(255,255,255,0.3)';};btn.onmouseleave=()=>{btn.style.borderColor=`rgba(255,255,255,${btn._active?'0.25':'0.08'})`;};btn._active=active;return btn;};
-const btnChart=mkBtn("gráfico",defaultView==="chart");const btnCal=mkBtn("calendário",defaultView==="calendar");
+const btnChart=mkBtn("chart",defaultView==="chart");const btnCal=mkBtn("calendar",defaultView==="calendar");
 btnWrap.appendChild(btnChart);btnWrap.appendChild(btnCal);header.appendChild(btnWrap);root.appendChild(header);
 
 const VIEW_HEIGHT="220px";
@@ -161,7 +161,7 @@ root.appendChild(chartWrap);
 
 const calWrap=document.createElement("div"); calWrap.style.cssText=`height:${VIEW_HEIGHT};width:100%;box-sizing:border-box;display:${defaultView==="calendar"?"flex":"none"};flex-direction:column;gap:3px;`;
 const weekRow=document.createElement("div"); weekRow.style.cssText="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;flex-shrink:0;";
-["D","S","T","Q","Q","S","S"].forEach(d=>{const el=document.createElement("div");el.textContent=d;el.style.cssText="text-align:center;font-size:0.6em;opacity:0.28;padding:1px 0;";weekRow.appendChild(el);});
+["S","M","T","W","T","F","S"].forEach(d=>{const el=document.createElement("div");el.textContent=d;el.style.cssText="text-align:center;font-size:0.6em;opacity:0.28;padding:1px 0;";weekRow.appendChild(el);});
 calWrap.appendChild(weekRow);
 const grid=document.createElement("div"); grid.style.cssText="display:grid;grid-template-columns:repeat(7,1fr);gap:3px;flex:1;";
 const offset=startDate.day(); for(let i=0;i<offset;i++)grid.appendChild(document.createElement("div"));

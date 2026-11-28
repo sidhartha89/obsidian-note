@@ -1,14 +1,14 @@
-# **O item é**
-- [ ] Prova de raridade
-- [ ] Prova de conhecimento
-- [ ] Prova histórica
-- [ ] Prova de conservação
+# **The item is**
+- [ ] Proof of rarity
+- [ ] Proof of knowledge
+- [ ] Proof of history
+- [ ] Proof of preservation
 
-# **História**
-- [ ] Origem
-- [ ] Aquisição
-- [ ] Erro do mercado
-- [ ] Diferença original × comum
+# **Story**
+- [ ] Origin
+- [ ] Acquisition
+- [ ] Market mistake
+- [ ] Original vs. common difference
 
-**Frase guia**  
-> “O valor deste item não está em ___, mas em ___.”
+**Guiding sentence**
+> "The value of this item is not in ___, but in ___."

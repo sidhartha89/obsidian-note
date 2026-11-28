@@ -1,59 +1,59 @@
 ~~~dataviewjs
 //-----------------------------------------------------
-// CONFIGURAÇÃO
+// CONFIGURATION
 //-----------------------------------------------------
-const ICONES_POR_PRAZO = {
-    TRANQUILO: "🟢",
-    ATENCAO: "🟡",
-    ATRASADO: "🔴",
-    SEM_DATA: "⚪"
+const DUE_ICONS = {
+    ON_TRACK: "🟢",
+    DUE_SOON: "🟡",
+    LATE: "🔴",
+    NO_DATE: "⚪"
 };
 
 //-----------------------------------------------------
-// FUNÇÕES AUXILIARES
+// HELPER FUNCTIONS
 //-----------------------------------------------------
-function getIconPorPrazo(entrega) {
-    if (!entrega) return ICONES_POR_PRAZO.SEM_DATA;
+function getDueIcon(due) {
+    if (!due) return DUE_ICONS.NO_DATE;
 
-    const hoje = dv.luxon.DateTime.now();
-    const dEntrega = dv.date(entrega);
-    const diff = Math.floor(dEntrega.diff(hoje, "days").days);
+    const now = dv.luxon.DateTime.now();
+    const dueDate = dv.date(due);
+    const diff = Math.floor(dueDate.diff(now, "days").days);
 
-    if (diff < 0) return ICONES_POR_PRAZO.ATRASADO;
-    if (diff <= 7) return ICONES_POR_PRAZO.ATENCAO;
-    return ICONES_POR_PRAZO.TRANQUILO;
+    if (diff < 0) return DUE_ICONS.LATE;
+    if (diff <= 7) return DUE_ICONS.DUE_SOON;
+    return DUE_ICONS.ON_TRACK;
 }
 
-function estilizarLink(p) {
+function styleLink(p) {
     return `**${dv.fileLink(p.file.path, false, p.file.name)}**`;
 }
 
-function diasRestantes(entrega) {
-    if (!entrega) return "-";
-    const hoje = dv.luxon.DateTime.now();
-    const dEntrega = dv.date(entrega);
-    const diff = Math.floor(dEntrega.diff(hoje, "days").days);
-    return diff >= 0 ? `${diff} d` : `${diff} d (atrasado)`;
+function daysRemaining(due) {
+    if (!due) return "-";
+    const now = dv.luxon.DateTime.now();
+    const dueDate = dv.date(due);
+    const diff = Math.floor(dueDate.diff(now, "days").days);
+    return diff >= 0 ? `${diff} d` : `${diff} d (late)`;
 }
 
 //-----------------------------------------------------
-// COLETA E FILTRO
+// COLLECTION AND FILTER
 //-----------------------------------------------------
-const pages = dv.pages('"06 MissionsProjects/Ongoing"')
+const pages = dv.pages()
     .where(p => p.type && p.type == "project")
     .sort(p => p.file.mtime, 'desc');
 
 //-----------------------------------------------------
-// EXIBIÇÃO
+// DISPLAY
 //-----------------------------------------------------
 dv.table(
-    ["", "📄", "📅 Entrega", "⭐ Status", "⏳ Prazo"],
+    ["", "📄", "📅 Due", "⭐ Status", "⏳ Deadline"],
     pages.map(p => [
-        getIconPorPrazo(p.entrega),
-        estilizarLink(p),
-        p.entrega ? `\`${dv.date(p.entrega).toFormat("yyyy-MM-dd")}\`` : "-",
+        getDueIcon(p.due),
+        styleLink(p),
+        p.due ? `\`${dv.date(p.due).toFormat("yyyy-MM-dd")}\`` : "-",
         p.status ?? "-",
-        diasRestantes(p.entrega)
+        daysRemaining(p.due)
     ])
 );
 ~~~

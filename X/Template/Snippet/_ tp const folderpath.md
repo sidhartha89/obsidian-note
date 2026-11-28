@@ -1,4 +1,4 @@
-<%tp.file.cursor()%>%*
+<%*
 const folderPath = "";
 if (!tp.app.vault.getAbstractFileByPathInsensitive(folderPath)) {
   await tp.app.vault.createFolder(folderPath);

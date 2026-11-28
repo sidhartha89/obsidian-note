@@ -1,20 +1,20 @@
 ~~~dataviewjs
 //-----------------------------------------------------------
-// 🧩 DETECTOR DE LINKS NÃO CRIADOS (com exclusões)
+// 🧩 UNRESOLVED LINK DETECTOR (with exclusions)
 //-----------------------------------------------------------
 
 const count = 2;
 let d = {};
 
-// 🧱 Pastas a serem ignoradas (adicione aqui outras se quiser)
+// 🧱 Folders to ignore (add more here if needed)
 const ignoredFolders = ["X"];
 
-// Função para verificar se um caminho pertence a alguma pasta ignorada
+// Check whether a path belongs to an ignored folder
 function isIgnored(path) {
   return ignoredFolders.some(folder => path.toLowerCase().includes(folder.toLowerCase()));
 }
 
-// Verifica se um link vem de propriedades YAML
+// Check whether a link comes from YAML properties
 function linkInFrontmatter(file, link) {
   const cache = app.metadataCache.getCache(file);
   if (!cache || !cache.frontmatterLinks) return false;
@@ -22,25 +22,25 @@ function linkInFrontmatter(file, link) {
 }
 
 function process(k, v) {
-  if (isIgnored(k)) return; // Ignorar notas da lista
+  if (isIgnored(k)) return; // Skip notes in the list
 
   Object.keys(v).forEach(function (x) {
-    if (isIgnored(x)) return;            // Ignorar links de pastas ignoradas
-    if (linkInFrontmatter(k, x)) return; // Ignorar links vindos do YAML
+    if (isIgnored(x)) return;            // Skip links from ignored folders
+    if (linkInFrontmatter(k, x)) return; // Skip links coming from YAML
 
     if (!d[x]) d[x] = [];
     d[x].push(dv.fileLink(k));
   });
 }
 
-// Filtrar e processar apenas notas válidas
+// Filter and process valid notes only
 Object.entries(dv.app.metadataCache.unresolvedLinks)
   .filter(([k, v]) => !isIgnored(k) && Object.keys(v).length)
   .forEach(([k, v]) => process(k, v));
 
-// Gerar tabela final
+// Build the final table
 dv.table(
-  ["Notas não Criadas", "Apontadas por"],
+  ["Uncreated Notes", "Linked from"],
   Object.entries(d)
     .filter(([k, v]) => v.length >= count)
     .sort((a, b) => b[1].length - a[1].length)

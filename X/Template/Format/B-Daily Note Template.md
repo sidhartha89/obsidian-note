@@ -16,6 +16,7 @@ if (!selectedMood) {
 dateCreated: <% tp.date.now("YYYY-MM-DD @ HH:mm") %>
 tags:
   - dailynote
+  - calendar/daily
 week: '[[<% tp.date.now("YYYY [Week] WW") %>]]'
 daily-mood: "<% selectedMood %>"
 ---

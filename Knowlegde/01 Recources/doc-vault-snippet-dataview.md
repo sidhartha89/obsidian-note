@@ -25,7 +25,7 @@ https://forum.obsidian.md/t/dataview-plugin-snippet-showcase/13673/38
 ```
 dataview
 list
-from # tag (sem espaço)
+from #tag (no space)
 ```
 
 
@@ -142,12 +142,12 @@ from [[]]
 ```
 ```
 dataview
-table autores
+table authors
 from [[]]
 ```
 ```
 dataview
-table dificuldade
+table difficulty
 from [[]]
 ```
 

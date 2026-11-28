@@ -1,4 +1,4 @@
-%*
+<%*
 // Get all folders
 const items = tp.app.vault.getAllLoadedFiles().filter(x => x instanceof tp.obsidian.TFolder);
 // Prompt user to select folder

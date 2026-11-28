@@ -7,51 +7,34 @@ formulas:
   Parent Folder: file.folder.split("/")[-1]
   folder_list: |-
     [
-      ["Calendar & Review/Daily Notes",          "📅"],
-      ["Calendar & Review/Weekly Notes",         "📆"],
-      ["Calendar & Review/Monthly Notes",        "🗓️"],
-      ["Calendar & Review/Journaling",           "📓"],
-      ["Calendar & Review",                      "📅"],
-      ["Knowlegde/31 Dots",                      "•"],
-      ["Knowlegde/33 Concept",                   "💡"],
-      ["Knowlegde/37 Music & Games & Movies",    "🎬"],
-      ["Knowlegde/36 Books",                     "📚"],
-      ["Knowlegde/35 Recources",                 "🗂️"],
-      ["Knowlegde",                              "🧠"],
+      ["Daily Notes",                            "📅"],
       ["Index & Bases/Maps & Boards",            "🗺️"],
       ["Index & Bases/Bases",                    "🏰"],
       ["Index & Bases",                          "🌐"],
+      ["Knowlegde/00 Dots",                      "•"],
+      ["Knowlegde/01 Recources",                 "🗂️"],
+      ["Knowlegde/02 Concept",                   "💡"],
+      ["Knowlegde/03 Books",                     "📚"],
+      ["Knowlegde/04 Code",                      "💻"],
+      ["Knowlegde/05 Work",                      "💼"],
+      ["Knowlegde",                              "🧠"],
       ["Write/01 Drafts",                        "✏️"],
-      ["Write/05 Task & Boards",                 "✅"],
-      ["Write/03 Concepts",                      "💡"],
-      ["Write/06 Thinking",                      "🧩"],
-      ["Write/04 References",                    "📎"],
+      ["Write/02 References",                    "📎"],
+      ["Write/03 Thinking",                      "🧩"],
+      ["Write/04 Roteiros",                      "🎬"],
+      ["Write/05 Music & Games & Movies",        "🎮"],
       ["Write",                                  "✍️"],
-      ["06 Work/Collectors Guardian",            "🛡️"],
-      ["06 Work",                                "💼"],
-      ["08 Focus Areas/Autoconhecimento",        "🪞"],
-      ["08 Focus Areas/Youtube-Videos",          "▶️"],
-      ["08 Focus Areas",                         "🎯"],
-      ["07 AI",                                  "🦾"],
       ["Memos/Open",                             "📬"],
       ["Memos/Archived",                         "📭"],
       ["Memos",                                  "📝"],
-      ["01 Snippets",                            "✂️"],
-      ["X/Template/Content",                     "📝"],
       ["X/Template/Format",                      "🎨"],
       ["X/Template/Journaling",                  "📓"],
       ["X/Template/Snippet",                     "✂️"],
       ["X/Template",                             "📋"],
       ["X/Assets",                               "🖼️"],
-      ["X/Scripts",                              "⚙️"],
-      ["X/Hubs",                                 "🗺️"],
+      ["X/Shell Commands",                       "⚙️"],
+      ["X/hubs",                                 "🗺️"],
       ["X",                                      "𝙓"],
-      ["03 Config",                              "🔧"],
-      ["04 Workflow",                            "🔄"],
-      ["05 Toolbox",                             "🧰"],
-      ["00 Code",                                "💻"],
-      ["z-ignore",                               "💤"],
-      ["z-Media",                                "🌉"],
       ["+",                                      "✨"],
       ["/",                                      "🏡"]
     ]
@@ -115,7 +98,7 @@ views:
       note.dateCreated: 173
       note.subject: 136
   - type: table
-    name: No Outlinks (Calendar & Review)
+    name: No Outlinks (Daily Notes)
     filters:
       and:
         - file.links.isEmpty()
@@ -213,8 +196,6 @@ views:
       and:
         - file.links.isEmpty()
         - file.ext == "md"
-        - '!file.inFolder("z-ignore")'
-        - '!file.inFolder("z-Media")'
         - '!file.inFolder("X")'
     groupBy:
       property: file.folder
@@ -279,7 +260,7 @@ views:
       formula.✨: 23
       note.created: 137
   - type: table
-    name: Orphans (Calendar & Review)
+    name: Orphans (Daily Notes)
     filters:
       and:
         - file.links.isEmpty()
@@ -390,8 +371,6 @@ views:
       and:
         - file.links.isEmpty()
         - file.backlinks.isEmpty()
-        - '!file.inFolder("z-ignore")'
-        - '!file.inFolder("z-Media")'
         - '!file.inFolder("X")'
     groupBy:
       property: file.folder

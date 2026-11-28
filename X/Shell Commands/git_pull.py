@@ -9,23 +9,24 @@ def run(cmd):
     subprocess.run(cmd, check=True)
 
 def main():
-    os.environ["SSH_AUTH_SOCK"] = f"/run/user/{os.getuid()}/ssh-agent.socket"
+    if os.name != "nt":
+        os.environ["SSH_AUTH_SOCK"] = f"/run/user/{os.getuid()}/ssh-agent.socket"
 
     if not os.path.isdir(REPO_PATH):
-        print("❌ Vault não encontrada")
+        print("❌ Vault not found")
         sys.exit(1)
 
     os.chdir(REPO_PATH)
 
     if not os.path.isdir(".git"):
-        print("❌ Diretório não é um repositório git")
+        print("❌ Directory is not a git repository")
         sys.exit(1)
 
     try:
         run(["git", "pull", "--rebase", "--autostash"])
-        print("⬇️ Vault atualizada com sucesso (pull on open)")
+        print("⬇️ Vault updated successfully (pull on open)")
     except subprocess.CalledProcessError:
-        print("⚠️ Pull falhou — pode haver conflito que exige revisão manual")
+        print("⚠️ Pull failed — there may be a conflict that requires manual review")
         sys.exit(1)
 
 if __name__ == "__main__":

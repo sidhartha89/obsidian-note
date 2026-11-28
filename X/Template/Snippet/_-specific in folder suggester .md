@@ -1,6 +1,6 @@
-%*
+<%*
 // Get details about folder (change "Work/Meetings" to desired folder)
-const meetingsFolder = "08 Focus Areas/";
+const meetingsFolder = "Knowlegde/05 Work/";
 const meetingsTFolder = tp.app.vault.getAbstractFileByPath(meetingsFolder);
 const companies = meetingsTFolder.children.filter(subfolder => subfolder instanceof tp.obsidian.TFolder);
 let selectedCompany;

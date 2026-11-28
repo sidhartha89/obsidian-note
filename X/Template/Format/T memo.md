@@ -5,7 +5,7 @@ tags:
 ---
 
 <%*
-const folderPath = "Memos";
+const folderPath = "Memos/Open";
 if (!tp.app.vault.getAbstractFileByPathInsensitive(folderPath)) {
   await tp.app.vault.createFolder(folderPath);
 }

@@ -4,13 +4,13 @@
 
 ```dataviewjs
 // =============================
-// 🛠️ Últimos Arquivos Modificados
+// 🛠️ Latest Modified Files
 // =============================
 let root = dv.el("div", "");
 
-// Input de limite
+// Limit input
 let limitLabel = document.createElement("label");
-limitLabel.textContent = "Limite: ";
+limitLabel.textContent = "Limit: ";
 let limitInput = document.createElement("input");
 limitInput.type = "number";
 limitInput.value = 10;
@@ -19,13 +19,13 @@ limitInput.style.marginRight = "10px";
 root.appendChild(limitLabel);
 root.appendChild(limitInput);
 
-// Botão de ordenação
+// Sort button
 let orderBtn = document.createElement("button");
 orderBtn.textContent = "⬇️";
 orderBtn.style.marginLeft = "5px";
 root.appendChild(orderBtn);
 
-// Div da tabela
+// Table div
 let tableDiv = document.createElement("div");
 tableDiv.style.marginTop = "10px";
 root.appendChild(tableDiv);
@@ -33,7 +33,7 @@ root.appendChild(tableDiv);
 let ascending = false;
 
 // =============================
-// ⏳ Função de tempo relativo
+// ⏳ Relative time function
 // =============================
 function formatRelativeTime(date) {
     if (!date) return "—";
@@ -46,7 +46,7 @@ function formatRelativeTime(date) {
 }
 
 // =============================
-// 🧮 Renderização
+// 🧮 Rendering
 // =============================
 function renderTable() {
     let limit = parseInt(limitInput.value);
@@ -100,7 +100,7 @@ function renderTable() {
 }
 
 // =============================
-// 🎯 Eventos
+// 🎯 Events
 // =============================
 limitInput.onchange = renderTable;
 orderBtn.onclick = () => {
@@ -109,7 +109,7 @@ orderBtn.onclick = () => {
     renderTable();
 };
 
-// Inicial
+// Initial
 renderTable();
 
 ```

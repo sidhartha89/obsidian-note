@@ -2,14 +2,14 @@
 <br>
 
 ```dataviewjs
-// ── CONFIGURAÇÃO DO INTERVALO ──────────────────────────────────────────
+// ── RANGE CONFIGURATION ────────────────────────────────────────────────
 const startDate = moment("2026-<% tp.system.prompt("Start Date - (MM-DD)")%>", "YYYY-MM-DD");
 const endDate   = moment("2026-<% tp.system.prompt("End Date - (MM-DD)")%>", "YYYY-MM-DD");
 
 const CATS = [
-  {icon:"💡",name:"Ideia"},  {icon:"⭐",name:"Algo bom"}, {icon:"😴",name:"Evento"},
-  {icon:"💀",name:"Puts"},   {icon:"🌱",name:"Motivação"},{icon:"💩",name:"Cagada"},
-  {icon:"❓",name:"???"},    {icon:"🧭",name:"Intenção"}, {icon:"💬",name:"Gratidão"},
+  {icon:"💡",name:"Idea"},   {icon:"⭐",name:"Something good"}, {icon:"😴",name:"Event"},
+  {icon:"💀",name:"Dang"},   {icon:"🌱",name:"Motivation"},{icon:"💩",name:"Screw-up"},
+  {icon:"❓",name:"???"},    {icon:"🧭",name:"Intention"}, {icon:"💬",name:"Gratitude"},
   {icon:"🍅",name:"Work"},   {icon:"🥤",name:"Break"} ,{ icon:"🔊", name:"Audio" }
 ];
 

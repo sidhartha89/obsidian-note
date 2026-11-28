@@ -1,4 +1,4 @@
-%*
+<%*
 const items = tp.app.vault.getMarkdownFiles();
 const selectedItem = await tp.system.suggester(item => item.basename, items);
 if (selectedItem) {

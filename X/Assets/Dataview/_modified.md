@@ -3,21 +3,21 @@
 ---
 ```dataview
 TABLE WITHOUT ID
-file.link AS "Nota",
+file.link AS "Note",
 
 choice(
 (date(now) - file.mtime).days >= 1,
-floor((date(now) - file.mtime).days) + " dias",
+floor((date(now) - file.mtime).days) + " days",
 choice(
 (date(now) - file.mtime).hours >= 1,
 floor((date(now) - file.mtime).hours) + " h",
 choice(
 (date(now) - file.mtime).minutes >= 1,
 floor((date(now) - file.mtime).minutes) + " min",
-"agora"
+"now"
 )
 )
-) AS "Modificado há"
+) AS "Last modified"
 
 FROM ""
 SORT file.mtime DESC

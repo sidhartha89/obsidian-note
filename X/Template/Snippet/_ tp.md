@@ -1,3 +1,3 @@
-<% tp.system.prompt("Digite o texto")%>
+<% tp.system.prompt("Enter the text")%>
 
 

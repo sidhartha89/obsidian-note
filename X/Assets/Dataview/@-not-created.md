@@ -1,6 +1,6 @@
 ```dataviewjs
 //-----------------------------------------------------------
-// 🧩 DETECTOR DE LINKS NÃO CRIADOS (saída melhorada)
+// 🧩 UNRESOLVED LINK DETECTOR (improved output)
 //-----------------------------------------------------------
 
 const minRefs = 2;
@@ -36,9 +36,9 @@ Object.entries(dv.app.metadataCache.unresolvedLinks)
   .filter(([k, v]) => !isIgnored(k) && Object.keys(v).length)
   .forEach(([k, v]) => process(k, v));
 
-// ---------- SAÍDA ----------
+// ---------- OUTPUT ----------
 dv.table(
-  ["📄 Nota inexistente", "🔢", "🔗"],
+  ["📄 Missing note", "🔢", "🔗"],
   Object.entries(d)
     .filter(([_, v]) => v.length >= minRefs)
     .sort((a, b) =>

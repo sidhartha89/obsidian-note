@@ -1,74 +1,74 @@
 ```dataviewjs
-const TERMO        = "<% tp.system.prompt("Termo de busca")%>";  // ← altere aqui
-const PASTA        = "";                // ← pasta ou vazio para vault todo
-const LINHAS_CTX   = 9;                 // ← linhas antes/depois de cada ocorrência
+const SEARCH_TERM  = "<% tp.system.prompt("Search term")%>";  // ← change here
+const FOLDER       = "";                // ← folder, or empty for the whole vault
+const CONTEXT_LINES = 9;                // ← lines before/after each occurrence
 
 const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-const re  = new RegExp(TERMO.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"), "gi");
+const re  = new RegExp(SEARCH_TERM.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"), "gi");
 
-// ── coleta ────────────────────────────────────────────────────────────────────
-const resultados = [];
-for (const p of dv.pages(PASTA ? `"${PASTA}"` : "")) {
+// ── collection ────────────────────────────────────────────────────────────────
+const results = [];
+for (const p of dv.pages(FOLDER ? `"${FOLDER}"` : "")) {
   const raw = await dv.io.load(p.file.path);
   if (!raw) continue;
-  const linhas = raw.replace(/^---[\s\S]*?---\n?/,"").split("\n");
-  let secao = "", ocs = [];
+  const lines = raw.replace(/^---[\s\S]*?---\n?/,"").split("\n");
+  let section = "", occurrences = [];
 
-  for (let i = 0; i < linhas.length; i++) {
-    const l = linhas[i];
-    const hd = l.match(/^#{1,6}\s+(.+)/);
-    if (hd) { secao = hd[1]; continue; }
-    if (!re.test(l)) { re.lastIndex = 0; continue; }
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const heading = line.match(/^#{1,6}\s+(.+)/);
+    if (heading) { section = heading[1]; continue; }
+    if (!re.test(line)) { re.lastIndex = 0; continue; }
     re.lastIndex = 0;
 
-    // janela de linhas: [antes] [hit] [depois]
-    const ini = Math.max(0, i - LINHAS_CTX);
-    const fim = Math.min(linhas.length - 1, i + LINHAS_CTX);
-    const ctx = [];
-    for (let j = ini; j <= fim; j++) {
-      const txt   = linhas[j].replace(/\*\*|__|~~|`/g,"");
+    // line window: [before] [hit] [after]
+    const start = Math.max(0, i - CONTEXT_LINES);
+    const end = Math.min(lines.length - 1, i + CONTEXT_LINES);
+    const context = [];
+    for (let j = start; j <= end; j++) {
+      const text   = lines[j].replace(/\*\*|__|~~|`/g,"");
       const isHit = j === i;
-      if (!isHit) { ctx.push({ n: j+1, txt, isHit: false }); continue; }
+      if (!isHit) { context.push({ number: j+1, text, isHit: false }); continue; }
 
-      // destaca termo na linha hit
-      const idx = txt.search(new RegExp(TERMO.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i"));
-      if (idx < 0) { ctx.push({ n: j+1, txt, isHit: true }); continue; }
-      ctx.push({
-        n: j+1, isHit: true,
-        pre: txt.slice(0, idx),
-        mid: txt.slice(idx, idx + TERMO.length),
-        pos: txt.slice(idx + TERMO.length)
+      // highlight the term in the hit line
+      const idx = text.search(new RegExp(SEARCH_TERM.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i"));
+      if (idx < 0) { context.push({ number: j+1, text, isHit: true }); continue; }
+      context.push({
+        number: j+1, isHit: true,
+        pre: text.slice(0, idx),
+        mid: text.slice(idx, idx + SEARCH_TERM.length),
+        pos: text.slice(idx + SEARCH_TERM.length)
       });
     }
-    ocs.push({ secao: secao || "—", ctx });
+    occurrences.push({ section: section || "—", context });
   }
-  if (ocs.length) resultados.push({ p, ocs });
+  if (occurrences.length) results.push({ p, occurrences });
 }
 
 // ── render ────────────────────────────────────────────────────────────────────
-const total = resultados.reduce((a,r) => a + r.ocs.length, 0);
+const total = results.reduce((a,r) => a + r.occurrences.length, 0);
 const wrap  = dv.el("div","");
 wrap.style.cssText = "background:rgba(10,12,20,0.97);border-radius:8px;padding:12px 14px;color:#fff;width:100%;box-sizing:border-box;font-family:inherit";
 
-// cabeçalho global
+// global header
 wrap.innerHTML = `
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-    <span style="font-size:.85em;font-weight:700;color:#38bdf8">🔍 "<span style="color:#facc15">${esc(TERMO)}</span>"</span>
-    <span style="font-size:.65em;opacity:.35">${resultados.length} nota${resultados.length!==1?"s":""} · ${total} ocorrência${total!==1?"s":""}${PASTA?" · 📁 "+PASTA:""}</span>
+    <span style="font-size:.85em;font-weight:700;color:#38bdf8">🔍 "<span style="color:#facc15">${esc(SEARCH_TERM)}</span>"</span>
+    <span style="font-size:.65em;opacity:.35">${results.length} note${results.length!==1?"s":""} · ${total} occurrence${total!==1?"s":""}${FOLDER?" · 📁 "+FOLDER:""}</span>
   </div>`;
 
-if (!resultados.length) {
-  wrap.innerHTML += `<div style="font-size:.8em;opacity:.3;text-align:center;padding:10px 0">Nenhuma ocorrência encontrada.</div>`;
+if (!results.length) {
+  wrap.innerHTML += `<div style="font-size:.8em;opacity:.3;text-align:center;padding:10px 0">No occurrences found.</div>`;
   dv.container.appendChild(wrap); return;
 }
 
-// uma seção colapsável por nota
-for (const { p, ocs } of resultados) {
+// one collapsible section per note
+for (const { p, occurrences } of results) {
   const url    = `obsidian://open?vault=${encodeURIComponent(app.vault.getName())}&file=${encodeURIComponent(p.file.path)}`;
-  const bloco  = document.createElement("div");
-  bloco.style.cssText = "border-top:1px solid rgba(255,255,255,.06);margin-top:6px;padding-top:6px";
+  const block  = document.createElement("div");
+  block.style.cssText = "border-top:1px solid rgba(255,255,255,.06);margin-top:6px;padding-top:6px";
 
-  // ── header clicável ────────────────────────────────────────────────────────
+  // ── clickable header ───────────────────────────────────────────────────────
   const header = document.createElement("div");
   header.style.cssText = "display:flex;align-items:center;justify-content:space-between;cursor:pointer;padding:4px 0;user-select:none";
   header.innerHTML = `
@@ -79,62 +79,62 @@ for (const { p, ocs } of resultados) {
          onmouseover="this.style.textDecoration='underline'" onmouseout="this.style.textDecoration='none'">
         📄 ${esc(p.file.name)}</a>
     </div>
-    <span style="font-size:.62em;opacity:.28">${ocs.length} ocorrência${ocs.length>1?"s":""}</span>`;
+    <span style="font-size:.62em;opacity:.28">${occurrences.length} occurrence${occurrences.length>1?"s":""}</span>`;
 
-  // ── corpo (ocorrências) ────────────────────────────────────────────────────
-  const corpo = document.createElement("div");
-  corpo.style.cssText = "display:none;padding-top:6px";
+  // ── body (occurrences) ─────────────────────────────────────────────────────
+  const body = document.createElement("div");
+  body.style.cssText = "display:none;padding-top:6px";
 
-  let secAnterior = null;
-  for (const oc of ocs) {
-    // label de seção quando muda
-    if (oc.secao !== secAnterior) {
-      secAnterior = oc.secao;
-      const secEl = document.createElement("div");
-      secEl.style.cssText = "font-size:.62em;color:#818cf8;margin:8px 0 3px;opacity:.8";
-      secEl.textContent   = `§ ${oc.secao}`;
-      corpo.appendChild(secEl);
+  let previousSection = null;
+  for (const occurrence of occurrences) {
+    // section label when it changes
+    if (occurrence.section !== previousSection) {
+      previousSection = occurrence.section;
+      const sectionEl = document.createElement("div");
+      sectionEl.style.cssText = "font-size:.62em;color:#818cf8;margin:8px 0 3px;opacity:.8";
+      sectionEl.textContent   = `§ ${occurrence.section}`;
+      body.appendChild(sectionEl);
     }
 
-    // bloco de linhas de contexto
-    const ctxBloco = document.createElement("div");
-    ctxBloco.style.cssText = "border-left:2px solid rgba(129,140,248,.18);padding:4px 0 4px 10px;margin-bottom:6px";
+    // context lines block
+    const contextBlock = document.createElement("div");
+    contextBlock.style.cssText = "border-left:2px solid rgba(129,140,248,.18);padding:4px 0 4px 10px;margin-bottom:6px";
 
-    for (const ln of oc.ctx) {
+    for (const entry of occurrence.context) {
       const row = document.createElement("div");
-      row.style.cssText = `display:flex;gap:8px;align-items:baseline;padding:1px 0;${ln.isHit?"background:rgba(250,204,21,.04);border-radius:3px":"opacity:.45"}`;
+      row.style.cssText = `display:flex;gap:8px;align-items:baseline;padding:1px 0;${entry.isHit?"background:rgba(250,204,21,.04);border-radius:3px":"opacity:.45"}`;
 
-      const num = document.createElement("span");
-      num.style.cssText = "font-size:.58em;opacity:.4;flex-shrink:0;min-width:28px;text-align:right;font-variant-numeric:tabular-nums";
-      num.textContent = `${ln.n}`;
+      const lineNumber = document.createElement("span");
+      lineNumber.style.cssText = "font-size:.58em;opacity:.4;flex-shrink:0;min-width:28px;text-align:right;font-variant-numeric:tabular-nums";
+      lineNumber.textContent = `${entry.number}`;
 
-      const txt = document.createElement("span");
-      txt.style.cssText = `font-size:.78em;line-height:1.6;white-space:pre-wrap;word-break:break-word`;
-      if (ln.isHit && ln.mid) {
-        txt.innerHTML = esc(ln.pre) +
-          `<mark style="background:#facc1522;color:#facc15;border-radius:2px;padding:0 2px;font-weight:700">${esc(ln.mid)}</mark>` +
-          esc(ln.pos);
+      const text = document.createElement("span");
+      text.style.cssText = `font-size:.78em;line-height:1.6;white-space:pre-wrap;word-break:break-word`;
+      if (entry.isHit && entry.mid) {
+        text.innerHTML = esc(entry.pre) +
+          `<mark style="background:#facc1522;color:#facc15;border-radius:2px;padding:0 2px;font-weight:700">${esc(entry.mid)}</mark>` +
+          esc(entry.pos);
       } else {
-        txt.textContent = ln.txt;
+        text.textContent = entry.text;
       }
 
-      row.appendChild(num); row.appendChild(txt);
-      ctxBloco.appendChild(row);
+      row.appendChild(lineNumber); row.appendChild(text);
+      contextBlock.appendChild(row);
     }
-    corpo.appendChild(ctxBloco);
+    body.appendChild(contextBlock);
   }
 
   // ── toggle collapse ────────────────────────────────────────────────────────
-  let aberto = false;
+  let isOpen = false;
   header.addEventListener("click", () => {
-    aberto = !aberto;
-    corpo.style.display        = aberto ? "block" : "none";
-    header.querySelector(".chevron").style.transform = aberto ? "rotate(90deg)" : "rotate(0deg)";
+    isOpen = !isOpen;
+    body.style.display        = isOpen ? "block" : "none";
+    header.querySelector(".chevron").style.transform = isOpen ? "rotate(90deg)" : "rotate(0deg)";
   });
 
-  bloco.appendChild(header);
-  bloco.appendChild(corpo);
-  wrap.appendChild(bloco);
+  block.appendChild(header);
+  block.appendChild(body);
+  wrap.appendChild(block);
 }
 
 dv.container.appendChild(wrap);

@@ -7,12 +7,12 @@ formulas:
   folder_list: |-
     [
       ["Write/01 Drafts",                       "✏️"],
-      ["Write/05 Task & Boards",                "✅"],
-      ["Write/03 Concepts",                     "💡"],
-      ["Write/06 Thinking",                     "🧩"],
-      ["Write/04 References/03.3 Inspirations", "✨"],
-      ["Write/04 References/03.1 Researches",   "🔬"],
-      ["Write/04 References",                   "📎"],
+      ["Write/02 References/03.3 Inspirations", "✨"],
+      ["Write/02 References/03.1 Researches",   "🔬"],
+      ["Write/02 References",                   "📎"],
+      ["Write/03 Thinking",                     "🧩"],
+      ["Write/04 Roteiros",                     "🎬"],
+      ["Write/05 Music & Games & Movies",       "🎮"],
       ["Write",                                 "✍️"],
       ["/",                                     "🏡"]
     ]
@@ -66,7 +66,7 @@ views:
     name: Thinking
     filters:
       and:
-        - file.inFolder("Write/06 Thinking")
+        - file.inFolder("Write/03 Thinking")
     order:
       - formula.✨
       - file.name
@@ -80,14 +80,14 @@ views:
       formula.✨: 23
       file.name: 280
   - type: table
-    name: Concepts
+    name: Scripts
     filters:
       and:
-        - file.inFolder("Write/03 Concepts")
+        - file.inFolder("Write/04 Roteiros")
     order:
       - formula.✨
       - file.name
-      - file.backlinks
+      - status
       - formula.M.time
     sort:
       - property: file.backlinks
@@ -99,7 +99,7 @@ views:
     name: References
     filters:
       and:
-        - file.inFolder("Write/04 References")
+        - file.inFolder("Write/02 References")
     groupBy:
       property: file.folder
       direction: ASC
@@ -114,10 +114,10 @@ views:
       formula.✨: 23
       file.name: 280
   - type: table
-    name: Tasks & Boards
+    name: Music, Games & Movies
     filters:
       and:
-        - file.inFolder("Write/05 Task & Boards")
+        - file.inFolder("Write/05 Music & Games & Movies")
     order:
       - formula.✨
       - file.name

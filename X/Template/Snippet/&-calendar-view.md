@@ -1,6 +1,6 @@
 
 ```dataviewjs
-// ── CONFIGURAÇÃO DO INTERVALO ──────────────────────────────────────────
+// ── RANGE CONFIGURATION ────────────────────────────────────────────────
 const startDate = moment("2026-<% tp.system.prompt("Start Date - (MM-DD)")%>", "YYYY-MM-DD");
 const endDate   = moment("2026-<% tp.system.prompt("End Date - (MM-DD)")%>", "YYYY-MM-DD");
 
@@ -25,7 +25,7 @@ root.appendChild(hdr);
 
 const wk = document.createElement("div");
 wk.style.cssText = "display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:3px;";
-["D","S","T","Q","Q","S","S"].forEach(d => { const el = document.createElement("div"); el.textContent = d; el.style.cssText = "text-align:center;font-size:0.58em;color:#94a3b8;"; wk.appendChild(el); });
+["S","M","T","W","T","F","S"].forEach(d => { const el = document.createElement("div"); el.textContent = d; el.style.cssText = "text-align:center;font-size:0.58em;color:#94a3b8;"; wk.appendChild(el); });
 root.appendChild(wk);
 
 const grid = document.createElement("div");

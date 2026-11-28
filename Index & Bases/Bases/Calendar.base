@@ -5,12 +5,8 @@ filters:
 formulas:
   folder_list: |-
     [
-      ["Calendar & Review/Daily Notes",    "📅"],
-      ["Calendar & Review/Weekly Notes",   "📆"],
-      ["Calendar & Review/Monthly Notes",  "🗓️"],
-      ["Calendar & Review/Journaling",     "📓"],
-      ["Calendar & Review",                "📅"],
-      ["/",                                "🏡"]
+      ["Daily Notes", "📅"],
+      ["/",           "🏡"]
     ]
   check_folders: formula.folder_list.filter(file.folder.contains(value[0]))[0]
   ✨: if(formula.check_folders, formula.check_folders[1], "")
@@ -19,12 +15,12 @@ formulas:
   Week: file.ctime.weekYear
   "": ""
   backlinkslength: file.backlinks.length
-  Sem título: file.links.length
+  UntitledLinks: file.links.length
   Untitled: ""
 properties:
   file.name:
     displayName: Note
-  formula.Sem título:
+  formula.UntitledLinks:
     displayName: linkslength
 views:
   - type: table
@@ -37,7 +33,7 @@ views:
       - file.name
       - daily-mood
       - formula.backlinkslength
-      - formula.Sem título
+      - formula.UntitledLinks
       - formula.M.time
       - file.size
     sort:
@@ -45,7 +41,7 @@ views:
         direction: DESC
       - property: file.size
         direction: DESC
-      - property: formula.Sem título
+      - property: formula.UntitledLinks
         direction: DESC
       - property: formula.M.time
         direction: DESC
@@ -57,7 +53,7 @@ views:
         direction: ASC
       - property: file.backlinks
         direction: DESC
-      - property: created
+      - property: dateCreated
         direction: ASC
     limit: 90
     columnSize:
@@ -65,20 +61,20 @@ views:
       file.name: 180
       note.daily-mood: 132
       formula.backlinkslength: 201
-      formula.Sem título: 104
+      formula.UntitledLinks: 104
       formula.M.time: 160
   - type: table
     name: Weekly Notes
     filters:
       and:
-        - file.inFolder("Calendar & Review/Weekly Notes")
+        - file.hasTag("calendar/week")
     order:
       - formula.✨
       - file.name
-      - created
+      - dateCreated
       - formula.M.time
     sort:
-      - property: created
+      - property: dateCreated
         direction: DESC
     limit: 52
     columnSize:
@@ -89,14 +85,14 @@ views:
     name: Monthly Notes
     filters:
       and:
-        - file.inFolder("Calendar & Review/Monthly Notes")
+        - file.hasTag("calendar/monthly")
     order:
       - formula.✨
       - file.name
-      - created
+      - dateCreated
       - formula.M.time
     sort:
-      - property: created
+      - property: dateCreated
         direction: DESC
     columnSize:
       formula.✨: 23
@@ -106,14 +102,14 @@ views:
     name: Journaling
     filters:
       and:
-        - file.inFolder("Calendar & Review/Journaling")
+        - file.hasTag("journal")
     order:
       - formula.✨
       - file.name
-      - created
+      - dateCreated
       - formula.M.time
     sort:
-      - property: created
+      - property: dateCreated
         direction: DESC
     limit: 60
     columnSize:

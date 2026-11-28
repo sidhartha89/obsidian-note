@@ -4,17 +4,19 @@
 const icon = (status) => {
     switch (status) {
         case "backlog": return "📥";
-        case "ideia": return "🌱";
-        case "roteiro": return "✍️";
-        case "gravando": return "🎤";
-        case "edicao": return "🎞️";
-        case "publicar": return "🎬";
-        case "revisar": return "📈";
+        case "idea": return "🌱";
+        case "not-started": return "🌱";
+        case "in-progress": return "✍️";
+        case "script": return "✍️";
+        case "recording": return "🎤";
+        case "editing": return "🎞️";
+        case "review": return "📈";
+        case "published": return "🎬";
         default: return "";
     }
 };
 
-// Formata a data como [[YYYY-MM-DD]]
+// Format the date as [[YYYY-MM-DD]]
 const formatCreatedLink = (date) => {
     if (!date) return "—";
     return `[[${date.toFormat("yyyy-MM-dd")}]]`;
@@ -27,7 +29,7 @@ const pages = dv.pages("#task")
     .limit(77);
 
 dv.table(
-    ["Vídeo", "Status", "Area/Projects", "Modificado"],
+    ["Video", "Status", "Area/Projects", "Modified"],
     pages.map(p => [
         `${icon(p.status)} ${p.file.link}`,
         p.status,

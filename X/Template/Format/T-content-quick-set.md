@@ -5,7 +5,7 @@ tags:
   - <% tp.system.suggester(item => item, Object.keys(tp.app.metadataCache.getTags()).map(x => x.replace("#", "")))%>
 dateCreated: '[[<% tp.date.now("YYYY-MM-DD") %>]]'
 status: idea
-summary:<% tp.system.prompt("summary")%>
+summary: <% tp.system.prompt("summary")%>
 ---
 
 <%*
@@ -28,109 +28,109 @@ await tp.file.move(`${selectedItem}/${tp.file.title}`);
 
 -%>
 
-# TEMPLATE PRINCIPAL — PRODUÇÃO DE CONTEÚDO
+# MAIN TEMPLATE — CONTENT PRODUCTION
 
 ---
 
-## _1) Antes de Ligar a Câmera (Estratégia)_
+## _1) Before Turning On the Camera (Strategy)_
 
-### Tipo de Conteúdo
-- [ ] **Autoridade** (Evergreen)
-- [ ] **Engajamento** (Stories / Reels)
-- [ ] **Blindagem de Prestígio** (NFS)
-- [ ] **Conversão** (Leilão / Oferta)
+### Content Type
+- [ ] **Authority** (Evergreen)
+- [ ] **Engagement** (Stories / Reels)
+- [ ] **Prestige Shielding** (NFS)
+- [ ] **Conversion** (Auction / Offer)
 
-### Item Central
-- **Nome do item:** ______________________________________
-- **Categoria:**
+### Core Item
+- **Item name:** ______________________________________
+- **Category:**
   - [ ] Console
-  - [ ] Figura
-  - [ ] Edição Especial
-  - [ ] Documento
+  - [ ] Figure
+  - [ ] Special Edition
+  - [ ] Document
 
-### Mensagem Principal (1 frase obrigatória)
-> “Este conteúdo existe para provar que ______________________________________________.”
+### Main Message (1 mandatory sentence)
+> "This content exists to prove that ______________________________________________."
 
-### Gatilho Dominante
-- [ ] Autoridade técnica
-- [ ] Escassez
-- [ ] Exclusividade
-- [ ] Educação de mercado
+### Dominant Trigger
+- [ ] Technical authority
+- [ ] Scarcity
+- [ ] Exclusivity
+- [ ] Market education
 
-### Resultado Esperado
-> O público deve sair entendendo: ______________________________________________.
-
----
-
-## _2) Decisão de Cenário e Iluminação_
-
-### Complexidade do Item
-- [ ] **Alta** (reflexivo, muitos detalhes)
-- [ ] **Média**
-- [ ] **Baixa**
-
-### Decisão Automática de Cenário
-- **Se Alta** → Balcão Branco + Fundo Limpo  
-- **Se Média** → Balcão + Nichos Cinza  
-- **Se Baixa** → Vitrine ou Prateleira de Acervo  
-
-### Iluminação Obrigatória
-- **Key Light:** Difusa, frontal
-- **Separação cromática:** (Vermelho / Azul / Nenhuma)
-- **Spot IRC Alto:**
-  - [ ] Sim
-  - [ ] Não
-
-### Elementos de Identidade Visíveis
-- [ ] Linha Vermelha de Horizonte
-- [ ] Kanji **武**
-- [ ] Logo Retroiluminado
-
-> **Regra:** Se **2 desses 3** não aparecem → cenário incompleto.
+### Expected Result
+> The audience should leave understanding: ______________________________________________.
 
 ---
 
-## _3) Estrutura de Vídeo (Roteiro)_
+## _2) Set and Lighting Decision_
 
-### Ato 1 — O Chamado (5–8s)
-**Tipo de close:**
+### Item Complexity
+- [ ] **High** (reflective, many details)
+- [ ] **Medium**
+- [ ] **Low**
+
+### Automatic Set Decision
+- **If High** → White Counter + Clean Background
+- **If Medium** → Counter + Gray Niches
+- **If Low** → Display Case or Collection Shelf
+
+### Required Lighting
+- **Key Light:** Diffused, frontal
+- **Color separation:** (Red / Blue / None)
+- **High CRI Spot:**
+  - [ ] Yes
+  - [ ] No
+
+### Visible Identity Elements
+- [ ] Red Horizon Line
+- [ ] **武** Kanji
+- [ ] Backlit Logo
+
+> **Rule:** If **2 of these 3** are missing → incomplete set.
+
+---
+
+## _3) Video Structure (Script)_
+
+### Act 1 — The Call (5–8s)
+**Close-up type:**
 - [ ] Macro
-- [ ] Detalhe
-- [ ] Textura
+- [ ] Detail
+- [ ] Texture
 
-**O que precisa ficar óbvio sem falar?**  
+**What must be obvious without speaking?**
 > ____________________________________________________________
 
 ---
 
-### Ato 2 — A Curadoria (20–40s)
-**Movimento de câmera:**
+### Act 2 — The Curation (20–40s)
+**Camera movement:**
 - [ ] Pan
 - [ ] Tilt
-- [ ] Estático técnico
+- [ ] Technical static
 
-**Elemento de autoridade no frame:**
+**Authority element in frame:**
 - [ ] Branding
-- [ ] Acervo ao fundo
-- [ ] Ferramenta técnica
+- [ ] Collection in the background
+- [ ] Technical tool
 
 ---
 
-### Ato 3 — Encerramento (5–10s)
-**Onde a câmera termina?**  
+### Act 3 — Closing (5–10s)
+**Where does the camera end?**
 > ____________________________________________________________
 
-**O público deve sentir:**
-- [ ] Confiança
-- [ ] Desejo
-- [ ] Respeito
-- [ ] Urgência
+**The audience should feel:**
+- [ ] Confidence
+- [ ] Desire
+- [ ] Respect
+- [ ] Urgency
 
 ---
 
-## _4) Verificação Final (Antes de Gravar)_
-- [ ] Mensagem principal definida
-- [ ] Cenário condizente com a complexidade
-- [ ] 2+ elementos de identidade visíveis
-- [ ] Iluminação correta
-- [ ] Encerramento planejado
+## _4) Final Check (Before Recording)_
+- [ ] Main message defined
+- [ ] Set matches the complexity
+- [ ] 2+ visible identity elements
+- [ ] Correct lighting
+- [ ] Planned ending

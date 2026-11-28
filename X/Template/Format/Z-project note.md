@@ -10,8 +10,8 @@ dateCreated: '[[<% tp.date.now("YYYY-MM-DD") %>]]'
 
 
 <%*
-// Get details about folder (change "Work/Meetings" to desired folder)
-const meetingsFolder = "00 Code/Projects";
+// Get details about the folder (change this to the desired parent folder)
+const meetingsFolder = "Knowlegde/04 Code/04.3 Projects";
 const meetingsTFolder = tp.app.vault.getAbstractFileByPath(meetingsFolder);
 const companies = meetingsTFolder.children.filter(subfolder => subfolder instanceof tp.obsidian.TFolder);
 let selectedCompany;

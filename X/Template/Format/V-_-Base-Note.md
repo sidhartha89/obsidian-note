@@ -1,8 +1,8 @@
 <%*
-// ── V-_ · NOTA BASE (Not A Dev) ──────────────────────────────────────
-// Template genérico para qualquer nota da área Not A Dev
-// Permite escolher a pasta de destino manualmente
-const baseFolder = "08 Focus Areas/Not A Dev";
+// ── V-_ · BASE NOTE ──────────────────────────────────────────────────
+// Generic template for any note in a video/content area
+// Lets you choose the destination folder manually
+const baseFolder = "Write/04 Roteiros";
 const allFolders = tp.app.vault.getAllLoadedFiles()
   .filter(f => f instanceof tp.obsidian.TFolder && f.path.startsWith(baseFolder));
 
@@ -10,7 +10,7 @@ const selectedFolder = await tp.system.suggester(
   (f) => f.path.replace(baseFolder + "/", ""),
   allFolders,
   false,
-  "Selecione a pasta de destino:"
+  "Select the destination folder:"
 );
 
 const destFolder = selectedFolder ? selectedFolder.path : baseFolder;
@@ -18,7 +18,6 @@ const destFolder = selectedFolder ? selectedFolder.path : baseFolder;
 ---
 created: '[[<% tp.date.now("YYYY-MM-DD") %>]]'
 area:
-  - "[[Not A Dev]]"
 tags:
   - work
 ---

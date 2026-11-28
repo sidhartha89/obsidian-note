@@ -1,19 +1,19 @@
 
 ```dataviewjs
 // ═══════════════════════════════════════════════════
-// 📍 KPI CARD 3 — light · sinal direcional simples
+// 📍 KPI CARD 3 — light · simple directional signal
 // ═══════════════════════════════════════════════════
 
-// ── CONFIGURAÇÃO DO INTERVALO ──────────────────────────────────────────
+// ── RANGE CONFIGURATION ────────────────────────────────────────────────
 const startDate = moment("2026-<% tp.system.prompt("Start Date - (MM-DD)")%>", "YYYY-MM-DD");
 const endDate   = moment("2026-<% tp.system.prompt("End Date - (MM-DD)")%>", "YYYY-MM-DD");
 
 const SCALE  = { "😄 – Happy":5, "🙂 – Neutral":4, "😐 – Meh":3, "😞 – Sad":2, "😠 – Frustrated":1 };
 const EMOJIS = { 5:'😄', 4:'🙂', 3:'😐', 2:'😞', 1:'😠' };
 const CATS   = [
-  {icon:"💡",name:"Ideia"},{icon:"⭐",name:"Algo bom"},{icon:"😴",name:"Evento"},
-  {icon:"💀",name:"Puts"},{icon:"🌱",name:"Motivação"},{icon:"💩",name:"Cagada"},
-  {icon:"❓",name:"???"},{icon:"🧭",name:"Intenção"},{icon:"💬",name:"Gratidão"},
+  {icon:"💡",name:"Idea"},{icon:"⭐",name:"Something good"},{icon:"😴",name:"Event"},
+  {icon:"💀",name:"Dang"},{icon:"🌱",name:"Motivation"},{icon:"💩",name:"Screw-up"},
+  {icon:"❓",name:"???"},{icon:"🧭",name:"Intention"},{icon:"💬",name:"Gratitude"},
   {icon:"🍅",name:"Work"},{icon:"🥤",name:"Break"}
 ];
 
@@ -58,13 +58,13 @@ const combinedScore    = moodDelta + (consistencyDelta / 100);
 let signal, signalColor, signalDesc;
 if (combinedScore > 0.2) {
   signal = "↑"; signalColor = "#0284c7";
-  signalDesc = moodDelta > 0.3 ? "humor melhorando" : "mais consistente";
+  signalDesc = moodDelta > 0.3 ? "mood improving" : "more consistent";
 } else if (combinedScore < -0.2) {
   signal = "↓"; signalColor = "#dc2626";
-  signalDesc = moodDelta < -0.3 ? "humor caindo" : "menos consistente";
+  signalDesc = moodDelta < -0.3 ? "mood declining" : "less consistent";
 } else {
   signal = "→"; signalColor = "rgba(0,0,0,0.3)";
-  signalDesc = "estável";
+  signalDesc = "stable";
 }
 
 const root = dv.el("div","");
@@ -82,7 +82,7 @@ hero.innerHTML = `
     <span style="font-size:2em;line-height:1">${EMOJIS[Math.round(cur.avg)]||"–"}</span>
     <div>
       <div style="font-size:1.4em;font-weight:800;line-height:1;color:#0f172a">${cur.avg.toFixed(1)}<span style="font-size:0.45em;opacity:0.4;font-weight:400"> /5</span></div>
-      <div style="font-size:0.65em;color:#64748b;margin-top:1px">humor médio</div>
+      <div style="font-size:0.65em;color:#64748b;margin-top:1px">average mood</div>
     </div>
   </div>
   <div style="text-align:center;">
@@ -102,7 +102,7 @@ metrics.style.cssText = "display:grid;grid-template-columns:1fr 1fr;gap:6px;";
 const prevConsDiff  = prev.consistency ? cur.consistency - prev.consistency : null;
 [
   {
-    label: "consistência", value: `${cur.consistency}%`,
+    label: "consistency", value: `${cur.consistency}%`,
     sub: prevConsDiff !== null ? (prevConsDiff > 0 ? `+${prevConsDiff}pp` : `${prevConsDiff}pp`) : "–",
     subColor: prevConsDiff > 0 ? "#0284c7" : prevConsDiff < 0 ? "#dc2626" : "rgba(0,0,0,0.2)"
   },

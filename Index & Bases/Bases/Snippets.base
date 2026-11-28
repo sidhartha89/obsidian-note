@@ -1,0 +1,38 @@
+filters:
+  and:
+    - file.inFolder("X/Template")
+    - file.ext == "md"
+views:
+  - type: table
+    name: Snippets
+    filters:
+      and:
+        - file.inFolder("X/Template/Snippet")
+    order:
+      - file.name
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Templates
+    filters:
+      and:
+        - file.inFolder("X/Template/Format")
+    order:
+      - file.name
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Journaling
+    filters:
+      and:
+        - file.inFolder("X/Template/Journaling")
+    order:
+      - file.name
+      - file.mtime
+    sort:
+      - property: file.name
+        direction: ASC

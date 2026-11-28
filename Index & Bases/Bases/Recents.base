@@ -1,6 +1,6 @@
 filters:
   and:
-    - '!file.hasTag("/", "calendar/daily")'
+    - '!file.hasTag("calendar/daily")'
 formulas:
   Year Modified: created.year
   Created (Month): created.month
@@ -9,54 +9,34 @@ formulas:
   Parent Folder: file.folder.split("/")[-1]
   folder_list: |-
     [
-      ["Calendar & Review/Daily Notes",          "📅"],
-      ["Calendar & Review/Weekly Notes",         "📆"],
-      ["Calendar & Review/Monthly Notes",        "🗓️"],
-      ["Calendar & Review/Journaling",           "📓"],
-      ["Calendar & Review",                      "📅"],
-      ["TaskNotes",                               "✅"],
-      ["V-01-Ideia",                      "💡"],
-      ["V-03-Roteiro",                               "✏️"],
-      ["Knowlegde/31 Dots",                      "•"],
-      ["Knowlegde/33 Concept",                   "💡"],
-      ["Knowlegde/37 Music & Games & Movies",    "🎬"],
-      ["Knowlegde/36 Books",                     "📚"],
-      ["Knowlegde/35 Recources",                 "🗂️"],
-      ["Knowlegde",                              "🧠"],
+      ["Daily Notes",                            "📅"],
       ["Index & Bases/Maps & Boards",            "🗺️"],
       ["Index & Bases/Bases",                    "🏰"],
       ["Index & Bases",                          "🌐"],
+      ["Knowlegde/00 Dots",                      "•"],
+      ["Knowlegde/01 Recources",                 "🗂️"],
+      ["Knowlegde/02 Concept",                   "💡"],
+      ["Knowlegde/03 Books",                     "📚"],
+      ["Knowlegde/04 Code",                      "💻"],
+      ["Knowlegde/05 Work",                      "💼"],
+      ["Knowlegde",                              "🧠"],
       ["Write/01 Drafts",                        "✏️"],
-      ["Write/05 Task & Boards",                 "✅"],
-      ["Write/03 Concepts",                      "💡"],
-      ["Write/06 Thinking",                      "🧩"],
-      ["Write/04 References",                    "📎"],
+      ["Write/02 References",                    "📎"],
+      ["Write/03 Thinking",                      "🧩"],
+      ["Write/04 Roteiros",                      "🎬"],
+      ["Write/05 Music & Games & Movies",        "🎮"],
       ["Write",                                  "✍️"],
-      ["06 Work/Collectors Guardian",            "🛡️"],
-      ["06 Work",                                "💼"],
-      ["08 Focus Areas/Autoconhecimento",        "🪞"],
-      ["08 Focus Areas/Youtube-Videos",          "▶️"],
-      ["08 Focus Areas",                         "🎯"],
-      ["07 AI",                                  "🦾"],
       ["Memos/Open",                             "📬"],
       ["Memos/Archived",                         "📭"],
       ["Memos",                                  "📝"],
-      ["01 Snippets",                            "✂️"],
-      ["X/Template/Content",                     "📝"],
       ["X/Template/Format",                      "🎨"],
       ["X/Template/Journaling",                  "📓"],
       ["X/Template/Snippet",                     "✂️"],
       ["X/Template",                             "📋"],
       ["X/Assets",                               "🖼️"],
-      ["X/Scripts",                              "⚙️"],
-      ["X/Hubs",                                 "🗺️"],
+      ["X/Shell Commands",                       "⚙️"],
+      ["X/hubs",                                 "🗺️"],
       ["X",                                      "𝙓"],
-      ["03 Config",                              "🔧"],
-      ["04 Workflow",                            "🔄"],
-      ["05 Toolbox",                             "🧰"],
-      ["00 Code",                                "💻"],
-      ["z-ignore",                               "💤"],
-      ["z-Media",                                "🌉"],
       ["+",                                      "✨"],
       ["/",                                      "🏡"]
     ]
@@ -89,8 +69,6 @@ views:
         direction: ASC
       - property: formula.M.time
         direction: DESC
-      - property: formula.✨
-        direction: ASC
       - property: file.mtime
         direction: DESC
       - property: created
@@ -148,7 +126,7 @@ views:
       file.name: 244
       formula.M.time: 175
   - type: table
-    name: Calendar & Review
+    name: Daily Notes
     filters:
       and:
         - file.inFolder("Daily Notes")

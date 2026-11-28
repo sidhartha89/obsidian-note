@@ -24,9 +24,9 @@ const btnStyle = (a) => `cursor:pointer;padding:3px 10px;border-radius:5px;font-
   border:1px solid #30363d;color:#e6edf3;background:${a?"#1f6feb":"#21262d"}`;
 
 const sortNameBtn = document.createElement("button");
-sortNameBtn.textContent = "Nome ⬇️"; sortNameBtn.style.cssText = btnStyle(false);
+sortNameBtn.textContent = "Name ⬇️"; sortNameBtn.style.cssText = btnStyle(false);
 const sortDateBtn = document.createElement("button");
-sortDateBtn.textContent = "Data ⬇️"; sortDateBtn.style.cssText = btnStyle(true);
+sortDateBtn.textContent = "Date ⬇️"; sortDateBtn.style.cssText = btnStyle(true);
 
 const counter = document.createElement("span");
 counter.style.cssText = "margin-left:auto;color:#484f58;font-size:.75rem";
@@ -70,8 +70,8 @@ limitInput.onchange = render;
 sortNameBtn.onclick = () => {
   ascending = sortMode === "name" ? !ascending : false;
   sortMode = "name";
-  sortNameBtn.textContent = `Nome ${ascending ? "⬆️" : "⬇️"}`;
-  sortDateBtn.textContent = "Data ⬇️";
+  sortNameBtn.textContent = `Name ${ascending ? "⬆️" : "⬇️"}`;
+  sortDateBtn.textContent = "Date ⬇️";
   sortNameBtn.style.cssText = btnStyle(true);
   sortDateBtn.style.cssText  = btnStyle(false);
   render();
@@ -79,8 +79,8 @@ sortNameBtn.onclick = () => {
 sortDateBtn.onclick = () => {
   ascending = sortMode === "date" ? !ascending : false;
   sortMode = "date";
-  sortDateBtn.textContent = `Data ${ascending ? "⬆️" : "⬇️"}`;
-  sortNameBtn.textContent = "Nome ⬇️";
+  sortDateBtn.textContent = `Date ${ascending ? "⬆️" : "⬇️"}`;
+  sortNameBtn.textContent = "Name ⬇️";
   sortDateBtn.style.cssText  = btnStyle(true);
   sortNameBtn.style.cssText = btnStyle(false);
   render();
@@ -114,9 +114,9 @@ const btnStyle = (a) => `cursor:pointer;padding:3px 10px;border-radius:5px;font-
   border:1px solid #30363d;color:#e6edf3;background:${a?"#1f6feb":"#21262d"}`;
 
 const sortNameBtn = document.createElement("button");
-sortNameBtn.textContent = "Nome ⬇️"; sortNameBtn.style.cssText = btnStyle(false);
+sortNameBtn.textContent = "Name ⬇️"; sortNameBtn.style.cssText = btnStyle(false);
 const sortDateBtn = document.createElement("button");
-sortDateBtn.textContent = "Data ⬇️"; sortDateBtn.style.cssText = btnStyle(true);
+sortDateBtn.textContent = "Date ⬇️"; sortDateBtn.style.cssText = btnStyle(true);
 
 const counter = document.createElement("span");
 counter.style.cssText = "margin-left:auto;color:#484f58;font-size:.75rem";
@@ -160,8 +160,8 @@ limitInput.onchange = render;
 sortNameBtn.onclick = () => {
   ascending = sortMode === "name" ? !ascending : false;
   sortMode = "name";
-  sortNameBtn.textContent = `Nome ${ascending ? "⬆️" : "⬇️"}`;
-  sortDateBtn.textContent = "Data ⬇️";
+  sortNameBtn.textContent = `Name ${ascending ? "⬆️" : "⬇️"}`;
+  sortDateBtn.textContent = "Date ⬇️";
   sortNameBtn.style.cssText = btnStyle(true);
   sortDateBtn.style.cssText  = btnStyle(false);
   render();
@@ -169,8 +169,8 @@ sortNameBtn.onclick = () => {
 sortDateBtn.onclick = () => {
   ascending = sortMode === "date" ? !ascending : false;
   sortMode = "date";
-  sortDateBtn.textContent = `Data ${ascending ? "⬆️" : "⬇️"}`;
-  sortNameBtn.textContent = "Nome ⬇️";
+  sortDateBtn.textContent = `Date ${ascending ? "⬆️" : "⬇️"}`;
+  sortNameBtn.textContent = "Name ⬇️";
   sortDateBtn.style.cssText  = btnStyle(true);
   sortNameBtn.style.cssText = btnStyle(false);
   render();
@@ -204,9 +204,9 @@ const btnStyle = (a) => `cursor:pointer;padding:3px 10px;border-radius:5px;font-
   border:1px solid #30363d;color:#e6edf3;background:${a?"#1f6feb":"#21262d"}`;
 
 const sortNameBtn = document.createElement("button");
-sortNameBtn.textContent = "Nome ⬇️"; sortNameBtn.style.cssText = btnStyle(false);
+sortNameBtn.textContent = "Name ⬇️"; sortNameBtn.style.cssText = btnStyle(false);
 const sortDateBtn = document.createElement("button");
-sortDateBtn.textContent = "Data ⬇️"; sortDateBtn.style.cssText = btnStyle(true);
+sortDateBtn.textContent = "Date ⬇️"; sortDateBtn.style.cssText = btnStyle(true);
 
 const counter = document.createElement("span");
 counter.style.cssText = "margin-left:auto;color:#484f58;font-size:.75rem";
@@ -250,8 +250,8 @@ limitInput.onchange = render;
 sortNameBtn.onclick = () => {
   ascending = sortMode === "name" ? !ascending : false;
   sortMode = "name";
-  sortNameBtn.textContent = `Nome ${ascending ? "⬆️" : "⬇️"}`;
-  sortDateBtn.textContent = "Data ⬇️";
+  sortNameBtn.textContent = `Name ${ascending ? "⬆️" : "⬇️"}`;
+  sortDateBtn.textContent = "Date ⬇️";
   sortNameBtn.style.cssText = btnStyle(true);
   sortDateBtn.style.cssText  = btnStyle(false);
   render();
@@ -259,8 +259,8 @@ sortNameBtn.onclick = () => {
 sortDateBtn.onclick = () => {
   ascending = sortMode === "date" ? !ascending : false;
   sortMode = "date";
-  sortDateBtn.textContent = `Data ${ascending ? "⬆️" : "⬇️"}`;
-  sortNameBtn.textContent = "Nome ⬇️";
+  sortDateBtn.textContent = `Date ${ascending ? "⬆️" : "⬇️"}`;
+  sortNameBtn.textContent = "Name ⬇️";
   sortDateBtn.style.cssText  = btnStyle(true);
   sortNameBtn.style.cssText = btnStyle(false);
   render();

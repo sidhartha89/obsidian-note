@@ -6,16 +6,18 @@ formulas:
   Parent Folder: file.folder.split("/")[-1]
   folder_list: |-
     [
-      ["Knowlegde/33 Concept/Dev & TI",                    "💻"],
-      ["Knowlegde/33 Concept/marketing",                   "📣"],
-      ["Knowlegde/33 Concept",                             "💡"],
-      ["Knowlegde/35 Recources/PROMPTS-LLM",               "📢"],
-      ["Knowlegde/35 Recources/NotebookLM-Notes",          "🗒️"],
-      ["Knowlegde/35 Recources/PDFs",                      "📓"],
-      ["Knowlegde/35 Recources",                           "🗂️"],
-      ["Knowlegde/36 Books",                               "📚"],
-      ["Knowlegde/37 Music & Games & Movies",              "🎬"],
-      ["Knowlegde/31 Dots",                                "•"],
+      ["Knowlegde/00 Dots",                                "•"],
+      ["Knowlegde/01 Recources/PDFs",                      "📓"],
+      ["Knowlegde/01 Recources",                           "🗂️"],
+      ["Knowlegde/02 Concept",                             "💡"],
+      ["Knowlegde/03 Books",                               "📚"],
+      ["Knowlegde/04 Code/04.1 Configs",                   "🔧"],
+      ["Knowlegde/04 Code/04.2 Scripts",                   "⚙️"],
+      ["Knowlegde/04 Code/04.3 Projects",                  "🚀"],
+      ["Knowlegde/04 Code/04.4 Toolbox",                   "🧰"],
+      ["Knowlegde/04 Code/04.5 Workflow",                  "🔄"],
+      ["Knowlegde/04 Code",                                "💻"],
+      ["Knowlegde/05 Work",                                "💼"],
       ["Knowlegde",                                        "🧠"],
       ["+",                                                "✨"],
       ["/",                                                "🏡"]

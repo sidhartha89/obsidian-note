@@ -1,13 +1,13 @@
 ~~~dataviewjs
 // =============================
-// 🛠️ Últimos Arquivos Modificados (por pasta) — com ordenação por nome
+// 🛠️ Latest Modified Files (by folder) — sorted by name
 // =============================
 let root = dv.el("div", "");
 
-// Caminho alvo — modifique aqui 👇
+// Target path — change it here 👇
 const folderPath = "X/Assets/Dataview";
 
-// Input de limite
+// Limit input
 let limitLabel = document.createElement("label");
 limitLabel.textContent = "";
 let limitInput = document.createElement("input");
@@ -18,28 +18,28 @@ limitInput.style.marginRight = "10px";
 root.appendChild(limitLabel);
 root.appendChild(limitInput);
 
-// Botões de ordenação
+// Sort buttons
 let sortMode = "date"; // "date" | "name"
 let ascending = false;
 
 let sortNameBtn = document.createElement("button");
-sortNameBtn.textContent = "Nome ⬇️";
+sortNameBtn.textContent = "Name ⬇️";
 sortNameBtn.style.marginLeft = "5px";
 
 let sortDateBtn = document.createElement("button");
-sortDateBtn.textContent = "Data ⬇️";
+sortDateBtn.textContent = "Date ⬇️";
 sortDateBtn.style.marginLeft = "5px";
 
 root.appendChild(sortNameBtn);
 root.appendChild(sortDateBtn);
 
-// Div da tabela
+// Table div
 let tableDiv = document.createElement("div");
 tableDiv.style.marginTop = "10px";
 root.appendChild(tableDiv);
 
 // =============================
-// ⏳ Função de tempo relativo
+// ⏳ Relative time function
 // =============================
 function formatRelativeTime(date) {
     if (!date) return "—";
@@ -52,18 +52,18 @@ function formatRelativeTime(date) {
 }
 
 // =============================
-// 🧮 Renderização
+// 🧮 Rendering
 // =============================
 function renderTable() {
     let limit = parseInt(limitInput.value);
 
-    // 🔍 Filtra apenas os arquivos dentro do caminho especificado
+    // 🔍 Keep only files inside the specified path
     let pages = dv.pages()
         .where(p => p.file.path.startsWith(folderPath + "/"))
         .array();
 
     // =============================
-    // 🔤 Ordenação
+    // 🔤 Sorting
     // =============================
     pages.sort((a, b) => {
         if (sortMode === "name") {
@@ -87,7 +87,7 @@ function renderTable() {
 
     let thead = document.createElement("thead");
     let header = document.createElement("tr");
-    ["📄 Arquivo", "⏳"].forEach(h => {
+    ["📄 File", "⏳"].forEach(h => {
         let th = document.createElement("th");
         th.textContent = h;
         th.style.textAlign = "left";
@@ -120,7 +120,7 @@ function renderTable() {
 }
 
 // =============================
-// 🎯 Eventos
+// 🎯 Events
 // =============================
 limitInput.onchange = renderTable;
 
@@ -131,8 +131,8 @@ sortNameBtn.onclick = () => {
         sortMode = "name";
         ascending = false;
     }
-    sortNameBtn.textContent = `Nome ${ascending ? "⬆️" : "⬇️"}`;
-    sortDateBtn.textContent = "Data ⬇️";
+    sortNameBtn.textContent = `Name ${ascending ? "⬆️" : "⬇️"}`;
+    sortDateBtn.textContent = "Date ⬇️";
     renderTable();
 };
 
@@ -143,12 +143,12 @@ sortDateBtn.onclick = () => {
         sortMode = "date";
         ascending = false;
     }
-    sortDateBtn.textContent = `Data ${ascending ? "⬆️" : "⬇️"}`;
-    sortNameBtn.textContent = "Nome ⬇️";
+    sortDateBtn.textContent = `Date ${ascending ? "⬆️" : "⬇️"}`;
+    sortNameBtn.textContent = "Name ⬇️";
     renderTable();
 };
 
-// Inicial
+// Initial
 renderTable();
 
 ~~~

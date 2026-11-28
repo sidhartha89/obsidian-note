@@ -10,7 +10,7 @@ cssclasses:
 ![[Boards.base]]
 
 ````tabs
-tab: À Fazer 
+tab: To Do 
 
 ```dataview
 TASK
@@ -19,7 +19,7 @@ WHERE !completed AND !checked
 
 ```
 
-tab: Concluídas
+tab: Done
 ```dataview
 TASK
 FROM "Daily Notes"
@@ -41,4 +41,4 @@ SORT file.mtime DESC
 
 <br>
 
-[[README]]
+[[README]] · [[VAULT-GUIDE|Vault Guide]]

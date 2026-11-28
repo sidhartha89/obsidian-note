@@ -1,5 +1,5 @@
 ```dataviewjs
-// ── CONFIGURAÇÃO DO INTERVALO ──────────────────────────────────────────
+// ── RANGE CONFIGURATION ────────────────────────────────────────────────
 const startDate = moment("2026-<% tp.system.prompt("Start Date - (MM-DD)")%>", "YYYY-MM-DD");
 const endDate   = moment("2026-<% tp.system.prompt("End Date - (MM-DD)")%>", "YYYY-MM-DD");
 
@@ -7,9 +7,9 @@ const SCALE  = { "😄 – Happy":5, "🙂 – Neutral":4, "😐 – Meh":3, "�
 const COLORS = { 5:'#38bdf8', 4:'#818cf8', 3:'#a78bfa', 2:'#f472b6', 1:'#f87171' };
 const EMOJIS = { 5:'😄', 4:'🙂', 3:'😐', 2:'😞', 1:'😠' };
 const CATS   = [
-  {icon:"💡",name:"Ideia"},{icon:"⭐",name:"Algo bom"},{icon:"😴",name:"Evento"},
-  {icon:"💀",name:"Puts"},{icon:"🌱",name:"Motivação"},{icon:"💩",name:"Cagada"},
-  {icon:"❓",name:"???"},{icon:"🧭",name:"Intenção"},{icon:"💬",name:"Gratidão"},
+  {icon:"💡",name:"Idea"},{icon:"⭐",name:"Something good"},{icon:"😴",name:"Event"},
+  {icon:"💀",name:"Dang"},{icon:"🌱",name:"Motivation"},{icon:"💩",name:"Screw-up"},
+  {icon:"❓",name:"???"},{icon:"🧭",name:"Intention"},{icon:"💬",name:"Gratitude"},
   {icon:"🍅",name:"Work"},{icon:"🥤",name:"Break"}
 ];
 
@@ -42,7 +42,7 @@ root.style.cssText=`background:rgba(10,12,20,0.97);border-radius:8px;padding:8px
 const period=document.createElement("div"); period.style.cssText="font-size:0.68em;opacity:0.3;"; period.textContent=`${startDate.format("DD/MM")} → ${endDate.format("DD/MM/YYYY")} · ${duration}d`; root.appendChild(period);
 
 const kpiRow=document.createElement("div"); kpiRow.style.cssText="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;";
-[{label:"humor",value:`${EMOJIS[Math.round(cur.avg)]||""} ${cur.avg.toFixed(1)}`,d:delta(cur.avg,prev.avg)},{label:"dias",value:cur.days,d:delta(cur.days,prev.days)},{label:"logs",value:cur.logs,d:delta(cur.logs,prev.logs)}].forEach(k=>{const c=document.createElement("div");c.style.cssText="border:1px solid rgba(56,189,248,0.08);border-radius:5px;padding:5px 7px;";c.innerHTML=`<div style="font-size:0.6em;opacity:0.35;text-transform:uppercase;letter-spacing:0.3px">${k.label}</div><div style="font-size:1.05em;font-weight:700;line-height:1.3">${k.value}<span style="font-size:0.7em">${k.d}</span></div>`;kpiRow.appendChild(c);});
+[{label:"mood",value:`${EMOJIS[Math.round(cur.avg)]||""} ${cur.avg.toFixed(1)}`,d:delta(cur.avg,prev.avg)},{label:"days",value:cur.days,d:delta(cur.days,prev.days)},{label:"logs",value:cur.logs,d:delta(cur.logs,prev.logs)}].forEach(k=>{const c=document.createElement("div");c.style.cssText="border:1px solid rgba(56,189,248,0.08);border-radius:5px;padding:5px 7px;";c.innerHTML=`<div style="font-size:0.6em;opacity:0.35;text-transform:uppercase;letter-spacing:0.3px">${k.label}</div><div style="font-size:1.05em;font-weight:700;line-height:1.3">${k.value}<span style="font-size:0.7em">${k.d}</span></div>`;kpiRow.appendChild(c);});
 root.appendChild(kpiRow);
 
 const dom=Object.entries(cur.moodCount).sort((a,b)=>b[1]-a[1])[0];

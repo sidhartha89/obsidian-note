@@ -2,10 +2,10 @@
 ```dataviewjs
 // ═══════════════════════════════════════════════════════════════════════
 // 🧭 MASTER SUMMARY CARD — light
-// Card principal · topo de controle · intervalo completo
+// Main card · control header · full range
 // ═══════════════════════════════════════════════════════════════════════
 
-// ── CONFIGURAÇÃO DO INTERVALO ──────────────────────────────────────────
+// ── RANGE CONFIGURATION ────────────────────────────────────────────────
 const startDate = moment("2026-<% tp.system.prompt("Start Date - (MM-DD)")%>", "YYYY-MM-DD");
 const endDate   = moment("2026-<% tp.system.prompt("End Date - (MM-DD)")%>", "YYYY-MM-DD");
 // ──────────────────────────────────────────────────────────────────────
@@ -14,9 +14,9 @@ const SCALE  = { "😄 – Happy":5, "🙂 – Neutral":4, "😐 – Meh":3, "�
 const EMOJIS = { 5:"😄", 4:"🙂", 3:"😐", 2:"😞", 1:"😠" };
 const COLORS  = { 5:"#0284c7", 4:"#6366f1", 3:"#7c3aed", 2:"#db2777", 1:"#dc2626" };
 const CATS    = [
-  {icon:"💡",name:"Ideia"},  {icon:"⭐",name:"Algo bom"}, {icon:"😴",name:"Evento"},
-  {icon:"💀",name:"Puts"},   {icon:"🌱",name:"Motivação"},{icon:"💩",name:"Cagada"},
-  {icon:"❓",name:"???"},    {icon:"🧭",name:"Intenção"}, {icon:"💬",name:"Gratidão"},
+  {icon:"💡",name:"Idea"},   {icon:"⭐",name:"Something good"}, {icon:"😴",name:"Event"},
+  {icon:"💀",name:"Dang"},   {icon:"🌱",name:"Motivation"},{icon:"💩",name:"Screw-up"},
+  {icon:"❓",name:"???"},    {icon:"🧭",name:"Intention"}, {icon:"💬",name:"Gratitude"},
   {icon:"🍅",name:"Work"},   {icon:"🥤",name:"Break"}
 ];
 
@@ -102,11 +102,11 @@ const prevScore   = Math.round((prev.avg/5)*60+(prev.consistency/100)*30+Math.mi
 const scoreDelta  = score - prevScore;
 
 const scoreColor  = score>=75?"#0284c7":score>=55?"#6366f1":score>=40?"#7c3aed":score>=25?"#db2777":"#dc2626";
-const scoreLabel  = score>=75?"ótimo":score>=55?"bom":score>=40?"regular":score>=25?"baixo":"crítico";
+const scoreLabel  = score>=75?"great":score>=55?"good":score>=40?"fair":score>=25?"low":"critical";
 const moodDelta   = cur.avg - prev.avg;
 const trendArrow  = moodDelta>0.15?"↑":moodDelta<-0.15?"↓":"→";
 const trendColor  = moodDelta>0.15?"#16a34a":moodDelta<-0.15?"#dc2626":"#94a3b8";
-const trendLabel  = moodDelta>0.15?"melhorando":moodDelta<-0.15?"piorando":"estável";
+const trendLabel  = moodDelta>0.15?"improving":moodDelta<-0.15?"worsening":"stable";
 const deltaLabel  = scoreDelta>0?`+${scoreDelta}`:scoreDelta<0?`${scoreDelta}`:"±0";
 const deltaColor  = scoreDelta>0?"#16a34a":scoreDelta<0?"#dc2626":"#94a3b8";
 const total       = Object.values(cur.moodCount).reduce((a,b)=>a+b,0)||1;
@@ -215,14 +215,14 @@ const mkKpi = (label, value, sub, subColor, detail="") => {
   return c;
 };
 
-grid.appendChild(mkKpi("dias registrados", `${cur.days}d`, `de ${cur.totalDays}d totais`, "#94a3b8", ""));
-grid.appendChild(mkKpi("consistência", `${cur.consistency}%`, diff(cur.consistency,prev.consistency,"pp"), clr(cur.consistency,prev.consistency), "vs período ant."));
-grid.appendChild(mkKpi("streak máximo", `${cur.streakMax}d`, diff(cur.streakMax,prev.streakMax,"d"), clr(cur.streakMax,prev.streakMax), "consecutivos"));
-grid.appendChild(mkKpi("total de logs", `${cur.logs}`, diff(cur.logs,prev.logs), clr(cur.logs,prev.logs), "capturas"));
-grid.appendChild(mkKpi("melhor dia", cur.bestDay?`${EMOJIS[cur.bestDay.v]} ${cur.bestDay.d.format("DD/MM/YY")}`:"–", cur.bestDay?`humor ${cur.bestDay.v}/5`:"", "#16a34a", ""));
-grid.appendChild(mkKpi("pior dia", cur.worstDay?`${EMOJIS[cur.worstDay.v]} ${cur.worstDay.d.format("DD/MM/YY")}`:"–", cur.worstDay?`humor ${cur.worstDay.v}/5`:"", "#dc2626", ""));
-grid.appendChild(mkKpi("humor dominante", cur.dominant?`${EMOJIS[cur.dominant[0]]} ×${cur.dominant[1]}`:"–", cur.dominant?`${Math.round((cur.dominant[1]/total)*100)}% dos dias`:"", scoreColor, ""));
-grid.appendChild(mkKpi("média normaliz.", cur.avg?`${((cur.avg-1)/4*100).toFixed(0)}%`:"–", `${cur.avg.toFixed(2)} /5.00`, scoreColor, "escala 0–100%"));
+grid.appendChild(mkKpi("days logged", `${cur.days}d`, `of ${cur.totalDays}d total`, "#94a3b8", ""));
+grid.appendChild(mkKpi("consistency", `${cur.consistency}%`, diff(cur.consistency,prev.consistency,"pp"), clr(cur.consistency,prev.consistency), "vs prev. period"));
+grid.appendChild(mkKpi("longest streak", `${cur.streakMax}d`, diff(cur.streakMax,prev.streakMax,"d"), clr(cur.streakMax,prev.streakMax), "consecutive"));
+grid.appendChild(mkKpi("total logs", `${cur.logs}`, diff(cur.logs,prev.logs), clr(cur.logs,prev.logs), "captures"));
+grid.appendChild(mkKpi("best day", cur.bestDay?`${EMOJIS[cur.bestDay.v]} ${cur.bestDay.d.format("DD/MM/YY")}`:"–", cur.bestDay?`mood ${cur.bestDay.v}/5`:"", "#16a34a", ""));
+grid.appendChild(mkKpi("worst day", cur.worstDay?`${EMOJIS[cur.worstDay.v]} ${cur.worstDay.d.format("DD/MM/YY")}`:"–", cur.worstDay?`mood ${cur.worstDay.v}/5`:"", "#dc2626", ""));
+grid.appendChild(mkKpi("dominant mood", cur.dominant?`${EMOJIS[cur.dominant[0]]} ×${cur.dominant[1]}`:"–", cur.dominant?`${Math.round((cur.dominant[1]/total)*100)}% of days`:"", scoreColor, ""));
+grid.appendChild(mkKpi("normalized avg.", cur.avg?`${((cur.avg-1)/4*100).toFixed(0)}%`:"–", `${cur.avg.toFixed(2)} /5.00`, scoreColor, "0–100% scale"));
 root.appendChild(grid);
 
 // Bottom
@@ -233,7 +233,7 @@ const sparkBox = document.createElement("div");
 sparkBox.style.cssText = "background:#fff;border:1px solid rgba(0,0,0,0.07);border-radius:8px;padding:8px 10px;flex:1.2;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 1px 3px rgba(0,0,0,0.04);";
 const sparkTitle = document.createElement("div");
 sparkTitle.style.cssText = "font-size:0.52em;color:#94a3b8;text-transform:uppercase;letter-spacing:0.3px;margin-bottom:4px;";
-sparkTitle.textContent = pts.length>1 ? "evolução mensal do humor" : "sparkline (sem dados mensais)";
+sparkTitle.textContent = pts.length>1 ? "monthly mood trend" : "sparkline (no monthly data)";
 sparkBox.appendChild(sparkTitle);
 if (pts.length > 1) {
   const svg = document.createElementNS("http://www.w3.org/2000/svg","svg");
@@ -271,7 +271,7 @@ const distBox = document.createElement("div");
 distBox.style.cssText = "background:#fff;border:1px solid rgba(0,0,0,0.07);border-radius:8px;padding:8px 10px;flex:1.1;display:flex;flex-direction:column;gap:3px;box-shadow:0 1px 3px rgba(0,0,0,0.04);";
 const distTitle = document.createElement("div");
 distTitle.style.cssText = "font-size:0.52em;color:#94a3b8;text-transform:uppercase;letter-spacing:0.3px;margin-bottom:3px;";
-distTitle.textContent = "distribuição de humor";
+distTitle.textContent = "mood distribution";
 distBox.appendChild(distTitle);
 for (const {v, pct, count} of moodBars) {
   const row = document.createElement("div");
@@ -292,7 +292,7 @@ const catsBox = document.createElement("div");
 catsBox.style.cssText = "background:#fff;border:1px solid rgba(0,0,0,0.07);border-radius:8px;padding:8px 10px;flex:0.9;display:flex;flex-direction:column;gap:3px;box-shadow:0 1px 3px rgba(0,0,0,0.04);";
 const catsTitle = document.createElement("div");
 catsTitle.style.cssText = "font-size:0.52em;color:#94a3b8;text-transform:uppercase;letter-spacing:0.3px;margin-bottom:3px;";
-catsTitle.textContent = "top categorias";
+catsTitle.textContent = "top categories";
 catsBox.appendChild(catsTitle);
 for (const [name, info] of cur.topCats) {
   const prevCount = prev.catTotals?.[name]?.count||0;
@@ -317,14 +317,13 @@ const footer = document.createElement("div");
 footer.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-top:10px;position:relative;z-index:1;";
 footer.innerHTML = `
   <span style="font-size:0.52em;color:#e2e8f0">
-    ${duration}d de intervalo · ${cur.totalDays}d calendário · ${cur.days}d registrados
+    ${duration}d range · ${cur.totalDays}d calendar · ${cur.days}d logged
   </span>
   <span style="font-size:0.52em;color:#e2e8f0">
-    atualizado em ${moment().format("DD/MM/YY [às] HH:mm")}
+    updated on ${moment().format("DD/MM/YY [at] HH:mm")}
   </span>
 `;
 root.appendChild(footer);
 
 dv.container.appendChild(root);
-```
 ```

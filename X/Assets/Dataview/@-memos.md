@@ -1,7 +1,7 @@
 ~~~dataviewjs  
 const folderPath = "Memos/Open";
 
-// ── PRIORIDADE ──
+// ── PRIORITY ──
 const PRIORITY = {
   FRESH:   { maxDays: 0.042,  icon: "⚡" },
   TODAY:   { maxDays: 1,      icon: "🟢" },
@@ -21,7 +21,7 @@ const formatAge = d => {
   if (!d) return "—";
   const totalMinutes = (Date.now() - d.toJSDate().getTime()) / 6e4;
 
-  if (totalMinutes < 1) return "agora";
+  if (totalMinutes < 1) return "now";
   if (totalMinutes < 60) return `${totalMinutes | 0}min`;
 
   const hours = totalMinutes / 60;
@@ -43,17 +43,17 @@ const formatExact = d => {
   if (days < 1) {
     const h = (days * 24) | 0;
     const m = ((days * 1440) % 60) | 0;
-    return h > 0 ? `${h}h ${m}min atrás` : `${m}min atrás`;
+    return h > 0 ? `${h}h ${m}min ago` : `${m}min ago`;
   }
 
-  if (days < 2) return `${(days * 24) | 0}h atrás`;
-  if (days < 30) return `${days | 0} dias atrás`;
+  if (days < 2) return `${(days * 24) | 0}h ago`;
+  if (days < 30) return `${days | 0} days ago`;
 
   const months = days / 30.44;
-  if (months < 12) return `${months | 0} meses atrás`;
+  if (months < 12) return `${months | 0} months ago`;
 
   const years = months / 12;
-  return `${years | 0} anos atrás`;
+  return `${years | 0} years ago`;
 };
 
 const getPriority = d => {
@@ -67,25 +67,25 @@ const getPriority = d => {
   return PRIORITY.ANCIENT;
 };
 
-// ── COLETA ──
+// ── COLLECTION ──
 const pages = dv.pages()
   .where(p => p.file.path.startsWith(folderPath + "/"))
   .array()
   .sort((a, b) => (a.file.mtime?.ts || 0) - (b.file.mtime?.ts || 0));
 
-// ── TABELA ──
+// ── TABLE ──
 dv.table(
   ["",""],
   pages.map(p => {
     const prio  = getPriority(p.file.mtime);
-    const curto = formatAge(p.file.mtime);
+    const shortAge = formatAge(p.file.mtime);
     const exact = formatExact(p.file.mtime);
 
-    const tempo = dv.el("span", `${prio.icon} ${curto}`);
-    tempo.title = exact;
+    const ageEl = dv.el("span", `${prio.icon} ${shortAge}`);
+    ageEl.title = exact;
 
     return [
-      tempo,
+      ageEl,
       p.file.link
     ];
   })

@@ -6,9 +6,7 @@ formulas:
   Parent Folder: file.folder.split("/")[-1]
   folder_list: |-
     [
-      ["Knowlegde/33 Concept/Dev & TI",   "💻"],
-      ["Knowlegde/33 Concept/marketing",  "📣"],
-      ["Knowlegde/33 Concept",            "💡"],
+      ["Knowlegde/02 Concept",            "💡"],
       ["/",                               "🏡"]
     ]
   check_folders: formula.folder_list.filter(file.folder.contains(value[0]))[0]

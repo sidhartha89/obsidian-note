@@ -1,25 +1,26 @@
 
 ```dataviewjs
-const pages = dv.pages('"ATLAS"')
-    .where(p => p.hub)  // Considera apenas notas com hub definido
+const pages = dv.pages()
+    .where(p => p.subject)  // Consider only notes with a subject/hub defined
+    .where(p => !p.file.path.startsWith("X/"))
 
-const hubCounts = {}
+const subjectCounts = {}
 
-// Conta valores únicos (suportando hub como string ou array)
+// Count unique values (subject as a string or an array)
 for (let page of pages) {
-    let hubs = Array.isArray(page.hub) ? page.hub : [page.hub]
+    let subjects = Array.isArray(page.subject) ? page.subject : [page.subject]
 
-    for (let hub of hubs) {
-        if (hub in hubCounts) {
-            hubCounts[hub] += 1
+    for (let subject of subjects) {
+        if (subject in subjectCounts) {
+            subjectCounts[subject] += 1
         } else {
-            hubCounts[hub] = 1
+            subjectCounts[subject] = 1
         }
     }
 }
 
-// Ordena por contagem decrescente
-const sortedEntries = Object.entries(hubCounts).sort((a, b) => b[1] - a[1])
+// Sort by descending count
+const sortedEntries = Object.entries(subjectCounts).sort((a, b) => b[1] - a[1])
 
 const labels = sortedEntries.map(entry => entry[0])
 const data = sortedEntries.map(entry => entry[1])
@@ -29,7 +30,7 @@ const chartData = {
     data: {
         labels: labels,
         datasets: [{
-            label: 'Contagem de hubs únicos',
+            label: 'Unique subject count',
             data: data,
             backgroundColor: 'rgba(255, 159, 64, 0.2)',
             borderColor: 'rgba(255, 159, 64, 1)',
@@ -53,7 +54,7 @@ const chartData = {
             tooltip: {
                 callbacks: {
                     label: function(context) {
-                        return `${context.label}: ${context.raw} notas`;
+                        return `${context.label}: ${context.raw} notes`;
                     }
                 }
             }

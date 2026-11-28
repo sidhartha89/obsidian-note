@@ -18,16 +18,17 @@ def has_changes():
     return bool(result.stdout.strip())
 
 def main():
-    os.environ["SSH_AUTH_SOCK"] = f"/run/user/{os.getuid()}/ssh-agent.socket"
+    if os.name != "nt":
+        os.environ["SSH_AUTH_SOCK"] = f"/run/user/{os.getuid()}/ssh-agent.socket"
 
     if not os.path.isdir(REPO_PATH):
-        print("❌ Vault não encontrada")
+        print("❌ Vault not found")
         sys.exit(1)
 
     os.chdir(REPO_PATH)
 
     if not has_changes():
-        print("ℹ️ Nenhuma alteração local para enviar")
+        print("ℹ️ No local changes to push")
         sys.exit(0)
 
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M")
@@ -37,9 +38,9 @@ def main():
         run(["git", "add", "."])
         run(["git", "commit", "-m", commit_msg])
         run(["git", "push"])
-        print("🚀 Vault enviada com sucesso (push on close)")
+        print("🚀 Vault pushed successfully (push on close)")
     except subprocess.CalledProcessError:
-        print("⚠️ Push falhou — execute pull antes de tentar novamente")
+        print("⚠️ Push failed — run pull before trying again")
         sys.exit(1)
 
 if __name__ == "__main__":

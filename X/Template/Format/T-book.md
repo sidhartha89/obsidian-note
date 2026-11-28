@@ -30,26 +30,26 @@ dateCreated: '[[<% tp.date.now("YYYY-MM-DD") %>]]'
 
 
 
-# Principais Aprendizados 📚
-_Resuma os principais pontos ou lições que você aprendeu com o livro._
+# Key Takeaways 📚
+_Summarize the main points or lessons you learned from the book._
 - 
 - 
 - 
 
-# Citações Favoritas 💬
-_Anote trechos ou citações que mais ressoaram com você._
+# Favorite Quotes 💬
+_Write down the passages or quotes that resonated most with you._
 - 
 - 
 - 
 
-# Reflexões Pessoais ✨
-_Compartilhe seus pensamentos, opiniões e como o livro o impactou._
+# Personal Reflections ✨
+_Share your thoughts, opinions, and how the book impacted you._
 - 
 
-# Avaliação ⭐
-_Atribua uma nota ao livro com base na sua experiência pessoal (ex.: 1–5 estrelas)._
+# Rating ⭐
+_Rate the book based on your personal experience (e.g., 1–5 stars)._
 - 
 
-# Próximo Objetivo de Leitura 📖
-_Defina uma intenção para a sua próxima jornada de leitura._
+# Next Reading Goal 📖
+_Set an intention for your next reading journey._
 - 

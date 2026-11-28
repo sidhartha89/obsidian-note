@@ -1,5 +1,5 @@
 
-<!-- 3 vídeos em uma única linha -->
+<!-- 3 videos on a single line -->
 <div style="display:flex; gap:8px; justify-content:center;">
   <video controls style="width:33.33%; max-width:360px;">
     <source src="<%tp.file.cursor()%>" type="video/mp4">

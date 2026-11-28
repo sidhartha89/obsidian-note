@@ -1,7 +1,7 @@
 
 ~~~dataviewjs
 //-----------------------------------------------------
-// ID ÚNICO PARA OCULTAR CABEÇALHO APENAS DESTA TABELA
+// UNIQUE ID TO HIDE THE HEADER FOR THIS TABLE ONLY
 //-----------------------------------------------------
 const uid = "dv-" + Math.random().toString(36).slice(2, 7);
 this.container.setAttribute("id", uid);
@@ -9,15 +9,14 @@ const style = this.container.createEl("style");
 style.textContent = `#${uid} thead { display: none; }`;
 
 //-----------------------------------------------------
-// CONFIGURAÇÃO
+// CONFIGURATION
 //-----------------------------------------------------
-const ICONES = {
-  "Learning":            "📚",
-  "Val Channel":         "📺",
-  "Not A Dev":           "📺",
-  "Collectors Guardian": "🧰",
-  "Autoconhecimento":    "🫤",
-  "DEFAULT":             "📄"
+const AREA_ICONS = {
+  "Work":      "💼",
+  "Learning":  "📚",
+  "YouTube":   "📺",
+  "Personal":  "🌱",
+  "DEFAULT":   "📄"
 };
 
 const PRIORITY = {
@@ -30,14 +29,14 @@ const PRIORITY = {
 };
 
 //-----------------------------------------------------
-// FUNÇÕES AUXILIARES
+// HELPER FUNCTIONS
 //-----------------------------------------------------
 function getIcon(folder) {
   const upperFolder = folder.toUpperCase();
-  const match = Object.keys(ICONES).find(key =>
+  const match = Object.keys(AREA_ICONS).find(key =>
     upperFolder.includes(key.toUpperCase())
   );
-  return ICONES[match] || ICONES.DEFAULT;
+  return AREA_ICONS[match] || AREA_ICONS.DEFAULT;
 }
 
 function getAgeDays(data) {
@@ -53,53 +52,52 @@ function getPriority(data) {
   return PRIORITY.ANCIENT;
 }
 
-function formatarIdade(data) {
+function formatAge(data) {
   if (!data) return "—";
   const diff = Date.now() - data.toJSDate().getTime();
   const min  = diff / 6e4;
 
-  if (min < 1)    return "agora";
+  if (min < 1)    return "now";
   if (min < 60)   return `${min | 0}min`;
   if (min < 1440) return `${(min / 60) | 0}h`;
 
-  const dias = min / 1440;
-  if (dias < 30)  return `${dias | 0}d`;
+  const days = min / 1440;
+  if (days < 30)  return `${days | 0}d`;
 
-  const meses = dias / 30.44;
-  if (meses < 12) return `${meses | 0}m`;
+  const months = days / 30.44;
+  if (months < 12) return `${months | 0}m`;
 
-  return `${(meses / 12) | 0}a`;
+  return `${(months / 12) | 0}a`;
 }
 
-function contarNotasNaPasta(folderPath) {
+function countNotesInFolder(folderPath) {
   return dv.pages(`"${folderPath}"`).length;
 }
 
 //-----------------------------------------------------
-// COLETA
+// COLLECTION
 //-----------------------------------------------------
-const pages = dv.pages('"08 Focus Areas"')
+const pages = dv.pages()
   .where(p => p.type && p.type == "area_family")
   .sort(p => p.file.mtime, 'desc')
   .limit(20);
 
 //-----------------------------------------------------
-// TABELA
+// TABLE
 //-----------------------------------------------------
 dv.table(
-  ["", "Área", "Notas", "Atualização"],
+  ["", "Area", "Notes", "Updated"],
   pages.map(p => {
     const prio  = getPriority(p.file.mtime);
-    const curto = formatarIdade(p.file.mtime);
-    const count = contarNotasNaPasta(p.file.folder);
+    const shortAge = formatAge(p.file.mtime);
+    const count = countNotesInFolder(p.file.folder);
 
     return [
-      `${prio.icon} ${curto}`,
       getIcon(p.file.folder),
       p.file.link,
-      count
+      count,
+      `${prio.icon} ${shortAge}`
     ];
   })
 );
 ~~~
-

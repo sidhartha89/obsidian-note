@@ -1,14 +1,14 @@
 ---
-path: '"Calendar & Review/Daily Notes"'
+path: '"Daily Notes"'
 cssclasses:
   - wide-page
 ---
-# Definir Pasta e Colunas
+# Set Folder and Columns
 
 
 ---
 
-| `Marcador`                        | `Nome da Seção`                 | `Expandir na Tabela?`               |
+| `Marker`                          | `Section Name`                  | `Expand in Table?`                  |
 | ------------------------------- | ----------------------------- | --------------------------------- |
 | `INPUT[text:configs[0].marker]` | `INPUT[text:configs[0].name]` | `INPUT[toggle:configs[0].expand]` |
 | `INPUT[text:configs[1].marker]` | `INPUT[text:configs[1].name]` | `INPUT[toggle:configs[1].expand]` |
@@ -18,23 +18,23 @@ cssclasses:
 
 ---
 
-# Mapas e Conteúdos
+# Maps and Content
 
 ```dataviewjs
 const configs = dv.current().configs;
 const path = dv.current().path;
 
 if (!configs || !path) {
-  dv.span("⚠️ Configurações ou caminho não definidos.");
+  dv.span("⚠️ Settings or path not defined.");
   return;
 }
 
-// Força formato expansível
+// Force expandable format
 function makeExpandable(calloutType, title, content) {
   return `> [!${calloutType}]- ${title}\n> ${content.join("\n> ")}`;
 }
 
-// Extração com toggle
+// Extraction with toggle
 async function extractSection(page, section) {
   const lines = (await dv.io.load(page.file.path)).split("\n");
   let content = [];
@@ -58,19 +58,19 @@ async function extractSection(page, section) {
 
   if (content.length > 0) {
     if (section.expand) {
-      // 🔹 Usa callout "limpo" com título
+      // 🔹 Uses a "clean" callout with a title
       const calloutType = section.marker.match(/\[!(.*?)\]/)?.[1] || "info";
       const title = section.name || section.title || "";
       return makeExpandable(calloutType, title, content);
     } else {
-      // 🔹 Retorna apenas conteúdo cru
+      // 🔹 Return raw content only
       return content.join("\n");
     }
   }
   return "";
 }
 
-// Monta tabela
+// Build table
 const pages = dv.pages(path).sort(p => p.file.name, "asc");
 const rows = [];
 
@@ -82,6 +82,6 @@ for (const page of pages) {
   if (row.some((cell, i) => i > 0 && cell)) rows.push(row);
 }
 
-dv.table(["Aula", ...configs.map(s => s.name || "(Sem Nome)")], rows);
+dv.table(["Lesson", ...configs.map(s => s.name || "(No Name)")], rows);
 
 ```

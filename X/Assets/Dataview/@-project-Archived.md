@@ -1,14 +1,14 @@
 ~~~dataviewjs
 // =============================
-// 🛠️ Últimos Arquivos Modificados — versão simplificada
+// 🛠️ Latest Modified Files — simplified version
 // =============================
 let root = dv.el("div", "");
 
-// Caminho base
-const basePath = "06 MissionsProjects/Archives";
+// Base path (change this to the folder you want to browse)
+const basePath = "Knowlegde";
 
 // =============================
-// 🎛️ Controles de interface
+// 🎛️ Interface controls
 // =============================
 let controlsDiv = document.createElement("div");
 controlsDiv.style.marginBottom = "10px";
@@ -17,33 +17,33 @@ controlsDiv.style.alignItems = "center";
 controlsDiv.style.gap = "8px";
 root.appendChild(controlsDiv);
 
-// Filtro por pasta
+// Folder filter
 let folderSelect = document.createElement("select");
 folderSelect.style.minWidth = "180px";
 controlsDiv.appendChild(folderSelect);
 
-// Limite de resultados
+// Result limit
 let limitInput = document.createElement("input");
 limitInput.type = "number";
 limitInput.value = 14;
-limitInput.title = "Limite de resultados";
+limitInput.title = "Result limit";
 limitInput.style.width = "60px";
 controlsDiv.appendChild(limitInput);
 
-// Botão de ordenação
+// Sort button
 let orderBtn = document.createElement("button");
 orderBtn.textContent = "⬇️";
-orderBtn.title = "Ordenar por data de modificação";
+orderBtn.title = "Sort by modification date";
 controlsDiv.appendChild(orderBtn);
 
-// Div da tabela
+// Table div
 let tableDiv = document.createElement("div");
 root.appendChild(tableDiv);
 
 let ascending = false;
 
 // =============================
-// 🕓 Tempo relativo
+// 🕓 Relative time
 // =============================
 function formatRelativeTime(date) {
     if (!date) return "—";
@@ -55,7 +55,7 @@ function formatRelativeTime(date) {
 }
 
 // =============================
-// 🧭 Pasta de nível 1
+// 🧭 Level-1 folder
 // =============================
 function getTopFolder(p) {
     const rel = p.file.folder.replace(basePath + "/", "");
@@ -63,7 +63,7 @@ function getTopFolder(p) {
 }
 
 // =============================
-// 🔍 Popula o seletor de pastas
+// 🔍 Populate the folder selector
 // =============================
 function populateFolderValues() {
     let pages = dv.pages().where(p => p.file.path.startsWith(basePath + "/")).array();
@@ -73,7 +73,7 @@ function populateFolderValues() {
 
     let allOpt = document.createElement("option");
     allOpt.value = "";
-    allOpt.textContent = "📁 Todas as pastas";
+    allOpt.textContent = "📁 All folders";
     folderSelect.appendChild(allOpt);
 
     for (let f of folders) {
@@ -85,7 +85,7 @@ function populateFolderValues() {
 }
 
 // =============================
-// 📊 Renderização da tabela
+// 📊 Table rendering
 // =============================
 function renderTable() {
     let limit = parseInt(limitInput.value);
@@ -93,22 +93,22 @@ function renderTable() {
 
     let pages = dv.pages().where(p => p.file.path.startsWith(basePath + "/")).array();
 
-    // Filtro de pasta
+    // Folder filter
     if (selectedFolder) {
         pages = pages.filter(p => getTopFolder(p) === selectedFolder);
     }
 
-    // Ordenação
+    // Sorting
     pages.sort((a, b) => {
         let valA = a.file.mtime?.ts || 0;
         let valB = b.file.mtime?.ts || 0;
         return ascending ? valA - valB : valB - valA;
     });
 
-    // Limite
+    // Limit
     pages = pages.slice(0, limit);
 
-    // Renderização
+    // Rendering
     tableDiv.innerHTML = "";
     let table = document.createElement("table");
     table.classList.add("dataview");
@@ -118,7 +118,7 @@ function renderTable() {
 
     let thead = document.createElement("thead");
     let header = document.createElement("tr");
-    ["📄 Arquivo", "📁 Pasta (nível 1)", "🕒 Criado                                                                                                  ", "🧭 Resumo", "⏳"].forEach(h => {
+    ["📄 File", "📁 Folder (level 1)", "🕒 Created                                                                                                  ", "🧭 Summary", "⏳"].forEach(h => {
         let th = document.createElement("th");
         th.textContent = h;
         th.style.textAlign = "left";
@@ -136,7 +136,7 @@ function renderTable() {
         let tr = document.createElement("tr");
         let td = document.createElement("td");
         td.colSpan = 5;
-        td.textContent = "Nenhum arquivo encontrado.";
+        td.textContent = "No files found.";
         td.style.textAlign = "center";
         td.style.padding = "8px";
         tr.appendChild(td);
@@ -145,32 +145,32 @@ function renderTable() {
         pages.forEach(p => {
             let row = document.createElement("tr");
 
-            // 📄 Arquivo
+            // 📄 File
             let tdLink = document.createElement("td");
             tdLink.appendChild(dv.el("span", p.file.link));
             tdLink.style.padding = "6px 10px";
             row.appendChild(tdLink);
 
-            // 📁 Pasta (nível 1)
+            // 📁 Folder (level 1)
             let tdFolder = document.createElement("td");
             tdFolder.textContent = getTopFolder(p);
             tdFolder.style.padding = "6px 10px";
             row.appendChild(tdFolder);
 
-            // 🕒 Criado
+            // 🕒 Created
             let tdCreated = document.createElement("td");
             tdCreated.textContent = p.file.ctime ? p.file.ctime.toFormat("yyyy-MM-dd") : "—";
             tdCreated.style.padding = "6px 10px";
             row.appendChild(tdCreated);
 
-            // 🧭 Resumo
+            // 🧭 Summary
             let tdSummary = document.createElement("td");
             tdSummary.textContent = p.summary || "—";
             tdSummary.style.padding = "6px 10px";
             tdSummary.style.color = "#bbb";
             row.appendChild(tdSummary);
 
-            // ⏳ Modificado
+            // ⏳ Modified
             let tdDiff = document.createElement("td");
             tdDiff.textContent = formatRelativeTime(p.file.mtime);
             tdDiff.style.padding = "6px 10px";
@@ -186,7 +186,7 @@ function renderTable() {
 }
 
 // =============================
-// 🎯 Eventos
+// 🎯 Events
 // =============================
 folderSelect.onchange = renderTable;
 limitInput.onchange = renderTable;
@@ -196,7 +196,7 @@ orderBtn.onclick = () => {
     renderTable();
 };
 
-// Inicialização
+// Initialization
 populateFolderValues();
 renderTable();
 

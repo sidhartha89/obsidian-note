@@ -1,31 +1,31 @@
-import os
+import json
+from pathlib import Path
 
-css_path = "/home/val/Documentos/Notes/.obsidian/snippets/ux-customize.css"
+# The vault root is two levels above this file (X/Shell Commands/).
+VAULT_PATH = Path(__file__).resolve().parents[2]
+APPEARANCE_PATH = VAULT_PATH / ".obsidian" / "appearance.json"
+SNIPPET = "ux-customize"
 
-if not os.path.exists(css_path):
-    print("Arquivo não encontrado.")
-    exit()
+try:
+    with open(APPEARANCE_PATH, "r", encoding="utf-8") as f:
+        appearance = json.load(f)
+except FileNotFoundError:
+    print("File not found.")
+    raise SystemExit(1)
 
-with open(css_path, "r", encoding="utf-8") as f:
-    lines = f.readlines()
+enabled = appearance.get("enabledCssSnippets", [])
 
-if not lines:
-    print("Arquivo vazio.")
-    exit()
-
-primeira = lines[0].rstrip()
-
-if primeira.endswith("*/"):
-    # Ativo → desativar: remover ' */' do final da primeira linha
-    lines[0] = primeira[:-2].rstrip() + "\n"
-    status = "DESATIVADO ❌"
+if SNIPPET in enabled:
+    enabled.remove(SNIPPET)
+    status = "DISABLED ❌"
 else:
-    # Inativo → ativar: adicionar ' */' no final da primeira linha
-    lines[0] = primeira + " */\n"
-    status = "ATIVADO ✅"
+    enabled.append(SNIPPET)
+    status = "ENABLED ✅"
 
-with open(css_path, "w", encoding="utf-8") as f:
-    f.writelines(lines)
+appearance["enabledCssSnippets"] = enabled
 
-print(f">_ ux-customize.css {status}")
+with open(APPEARANCE_PATH, "w", encoding="utf-8") as f:
+    json.dump(appearance, f, indent=2)
+    f.write("\n")
 
+print(f">_ {SNIPPET}.css {status}")

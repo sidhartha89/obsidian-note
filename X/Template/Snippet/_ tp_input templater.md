@@ -1,1 +1,1 @@
-<%tp.file.cursor()%>% tp.system.prompt("<% tp.system.prompt("Set the message")%>")%>
+<% tp.system.prompt("Set the message") %>

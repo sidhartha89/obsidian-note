@@ -7,7 +7,7 @@ dateCreated: '[[<% tp.date.now("YYYY-MM-DD") %>]]'
 
 
 ---
-## 🧾 Descrição do Projeto
+## 🧾 Project Description
 
 <%tp.file.cursor()%>
 
@@ -16,29 +16,29 @@ dateCreated: '[[<% tp.date.now("YYYY-MM-DD") %>]]'
 
 
 ___
-## 🎯 Objetivo
+## 🎯 Objective
 
-1. 🟢 Resultado ideal do projeto  
+1. 🟢 Ideal project outcome  
 	1. 
-2. 🟠 Resultado aceitável  
-	1. 
-
-## ❓ Expectativas
-1. 🟢 O que pode ajudar o projeto  
-	1. 
-2. 🟠 Obstáculos potenciais  
-	1. 
-3. 👶 Inexperiências / Suposições  
-	1. 
-4. 👨‍💻 Insights e aprendizados  
+2. 🟠 Acceptable outcome  
 	1. 
 
-## ✅ Tarefas  
+## ❓ Expectations
+1. 🟢 What can help the project  
+	1. 
+2. 🟠 Potential obstacles  
+	1. 
+3. 👶 Inexperience / Assumptions  
+	1. 
+4. 👨‍💻 Insights and learnings  
+	1. 
+
+## ✅ Tasks  
 - 
 
-## 📦 Recursos  
+## 📦 Resources  
 - 
 
-## 📂 Registros do Projeto  
+## 📂 Project Records  
 - 
 

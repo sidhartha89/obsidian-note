@@ -1,6 +1,6 @@
 
 ```dataviewjs
-// ── CONFIGURAÇÃO DO INTERVALO ──────────────────────────────────────────
+// ── RANGE CONFIGURATION ────────────────────────────────────────────────
 const startDate = moment("2026-<% tp.system.prompt("Start Date - (MM-DD)")%>", "YYYY-MM-DD");
 const endDate   = moment("2026-<% tp.system.prompt("End Date - (MM-DD)")%>", "YYYY-MM-DD");
  
@@ -35,7 +35,7 @@ root.style.cssText = `
 
 const header = document.createElement("div");
 header.style.cssText = "display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:0.78em;opacity:0.55;";
-header.innerHTML = `<span>📈 mood diário · ${startDate.format('DD/MM')} → ${endDate.format('DD/MM/YY')}</span><span>${trend} avg ${avg}</span>`;
+header.innerHTML = `<span>📈 daily mood · ${startDate.format('DD/MM')} → ${endDate.format('DD/MM/YY')}</span><span>${trend} avg ${avg}</span>`;
 root.appendChild(header);
 
 const chart = dv.el("div", "");

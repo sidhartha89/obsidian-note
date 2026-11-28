@@ -1,78 +1,90 @@
-import time, wave, tempfile, subprocess
-import numpy as np
-import whisper
+import os
+import subprocess
+import tempfile
+import time
+import wave
 from pathlib import Path
 
-INPUT_PATH = Path("/home/val/Músicas/")
-OUT_TXT    = Path("/home/val/Documentos/Notes/+/_output/quick_transcribe.txt")
+import numpy as np
+import whisper
+
+
+INPUT_PATH = Path(os.environ.get("AUDIO_PATH", Path.home() / "Music"))
+VAULT_PATH = Path(__file__).resolve().parents[2]
+OUT_TXT = VAULT_PATH / "+" / "_output" / "quick_transcribe.txt"
 MODEL_NAME = "medium"
 
 
-def to_wav(f: Path) -> Path:
-    out = Path(tempfile.gettempdir()) / f"{f.stem}.wav"
+def to_wav(file: Path) -> Path:
+    output = Path(tempfile.gettempdir()) / f"{file.stem}.wav"
 
     subprocess.run(
-        ["ffmpeg", "-y", "-i", str(f), "-ac", "1", "-ar", "16000", "-vn", str(out)],
+        ["ffmpeg", "-y", "-i", str(file), "-ac", "1", "-ar", "16000", "-vn", str(output)],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL
     )
 
-    return out
+    return output
 
 
-def valid(w: Path) -> bool:
+def is_valid(wav_path: Path) -> bool:
     try:
-        with wave.open(str(w)) as f:
-            frames = f.readframes(n := f.getnframes())
-            return n / f.getframerate() >= 0.2 and not np.all(
+        with wave.open(str(wav_path)) as wav:
+            frames = wav.readframes(frame_count := wav.getnframes())
+            return frame_count / wav.getframerate() >= 0.2 and not np.all(
                 np.frombuffer(frames, np.int16) == 0
             )
-    except:
+    except Exception:
         return False
 
 
-def transcribe(f: Path, model) -> str | None:
-    w = to_wav(f)
+def transcribe(file: Path, model) -> str | None:
+    wav_path = to_wav(file)
 
-    if not valid(w):
+    if not is_valid(wav_path):
         return None
 
     try:
-        return model.transcribe(str(w), fp16=False)["text"].strip()
+        return model.transcribe(str(wav_path), fp16=False)["text"].strip()
     except Exception as e:
-        print(f"❌ {f.name}: {e}")
+        print(f"❌ {file.name}: {e}")
         return None
 
 
-exts = {'.mp3', '.wav', '.ogg', '.opus', '.m4a', '.mp4', '.flac', '.mov','.mkv'}
+def main():
+    extensions = {".mp3", ".wav", ".ogg", ".opus", ".m4a", ".mp4", ".flac", ".mov", ".mkv"}
 
-files = sorted(
-    [f for f in INPUT_PATH.rglob("*") if f.suffix.lower() in exts],
-    key=lambda f: (str(f.parent), f.name.lower())
-)
+    files = sorted(
+        [f for f in INPUT_PATH.rglob("*") if f.suffix.lower() in extensions],
+        key=lambda f: (str(f.parent), f.name.lower())
+    )
 
-OUT_TXT.parent.mkdir(parents=True, exist_ok=True)
+    OUT_TXT.parent.mkdir(parents=True, exist_ok=True)
 
-print(f"Loading Whisper model '{MODEL_NAME}'...")
-model = whisper.load_model(MODEL_NAME)
-print("Model loaded successfully.")
+    print(f"Loading Whisper model '{MODEL_NAME}'...")
+    model = whisper.load_model(MODEL_NAME)
+    print("Model loaded successfully.")
 
-with open(OUT_TXT, "a", encoding="utf-8") as out:
-    for f in files:
-        t = time.time()
-        text = transcribe(f, model)
+    with open(OUT_TXT, "a", encoding="utf-8") as out:
+        for file in files:
+            start = time.time()
+            text = transcribe(file, model)
 
-        if text:
-            timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
-            elapsed = time.time() - t
+            if text:
+                timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
+                elapsed = time.time() - start
 
-            block = f"""[{timestamp}] - [{f.name}]
+                block = f"""[{timestamp}] - [{file.name}]
 {text}
-⏱ Tempo: {elapsed:.1f}s
+⏱ Time: {elapsed:.1f}s
 
 """
 
-            print(block)
-            out.write(block)
+                print(block)
+                out.write(block)
 
-print(f"✅ Transcrições adicionadas em: {OUT_TXT}")
+    print(f"✅ Transcriptions added to: {OUT_TXT}")
+
+
+if __name__ == "__main__":
+    main()

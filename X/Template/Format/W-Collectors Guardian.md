@@ -1,7 +1,6 @@
 ---
 dateCreated: '[[<% tp.date.now("YYYY-MM-DD") %>]]'
-area:
-  - "[[Collectors Guardian]]"
+area: "[[<% tp.file.folder() %>]]"
 summary: <% tp.system.prompt("summary")%>
 tags:
   - <% tp.system.suggester(item => item, Object.keys(tp.app.metadataCache.getTags()).map(x => x.replace("#", "")))%>

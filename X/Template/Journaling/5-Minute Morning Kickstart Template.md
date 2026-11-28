@@ -3,18 +3,18 @@ Date:
 instructions: "[[5-Minute Morning Kickstart Instructions]]"
 ---
 
-# Gratidão
-_comece o seu dia escrevendo pelo que você é grato para fomentar um senso de contentamento e apreciação_
+# Gratitude
+_Start your day by writing down what you're grateful for to foster a sense of contentment and appreciation._
 - 
 
-# Principais Prioridades
-_Identifique as principais tarefas ou metas para o dia, a fim de esclarecer seus objetivos e concentrar seus esforços_
+# Top Priorities
+_Identify the main tasks or goals for the day to clarify your objectives and focus your efforts._
 - 
 
-# Verificação de Humor
-_Tire um momento para refletir sobre como você está se sentindo para ajudar a gerenciar suas emoções e ajustar o seu dia conforme necessário_
+# Mood Check
+_Take a moment to reflect on how you're feeling to help manage your emotions and adjust your day as needed._
 - 
 
-# Citação Motivacional ou Afirmação (Opcional)
-_Escolha uma citação ou afirmação que ressoe com você para servir como um mantra pessoal para o dia_
+# Motivational Quote or Affirmation (Optional)
+_Choose a quote or affirmation that resonates with you to serve as a personal mantra for the day._
 - 

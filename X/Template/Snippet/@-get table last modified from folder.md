@@ -1,14 +1,14 @@
 
 ```dataviewjs
 // =============================
-// 🛠️ Últimos Arquivos Modificados (por pasta) — sem data exata
+// 🛠️ Last Modified Files (by folder) — no exact date
 // =============================
 let root = dv.el("div", "");
 
-// Caminho alvo — modifique aqui 👇
+// Target path — change here 👇
 const folderPath = "<% tp.file.folder(true) %>";
 
-// Input de limite
+// Limit input
 let limitLabel = document.createElement("label");
 limitLabel.textContent = "";
 let limitInput = document.createElement("input");
@@ -19,13 +19,13 @@ limitInput.style.marginRight = "10px";
 root.appendChild(limitLabel);
 root.appendChild(limitInput);
 
-// Botão de ordenação
+// Sort button
 let orderBtn = document.createElement("button");
 orderBtn.textContent = "⬇️";
 orderBtn.style.marginLeft = "5px";
 root.appendChild(orderBtn);
 
-// Div da tabela
+// Table div
 let tableDiv = document.createElement("div");
 tableDiv.style.marginTop = "10px";
 root.appendChild(tableDiv);
@@ -33,7 +33,7 @@ root.appendChild(tableDiv);
 let ascending = false;
 
 // =============================
-// ⏳ Função de tempo relativo
+// ⏳ Relative time function
 // =============================
 function formatRelativeTime(date) {
     if (!date) return "—";
@@ -46,12 +46,12 @@ function formatRelativeTime(date) {
 }
 
 // =============================
-// 🧮 Renderização
+// 🧮 Rendering
 // =============================
 function renderTable() {
     let limit = parseInt(limitInput.value);
 
-    // 🔍 Filtra apenas os arquivos dentro do caminho especificado
+    // 🔍 Filter only files inside the specified path
     let pages = dv.pages()
         .where(p => p.file.path.startsWith(folderPath + "/"))
         .array();
@@ -72,7 +72,7 @@ function renderTable() {
 
     let thead = document.createElement("thead");
     let header = document.createElement("tr");
-    ["📄 Arquivo", "⏳"].forEach(h => {
+    ["📄 File", "⏳"].forEach(h => {
         let th = document.createElement("th");
         th.textContent = h;
         th.style.textAlign = "left";
@@ -104,7 +104,7 @@ function renderTable() {
 }
 
 // =============================
-// 🎯 Eventos
+// 🎯 Events
 // =============================
 limitInput.onchange = renderTable;
 orderBtn.onclick = () => {
@@ -113,7 +113,7 @@ orderBtn.onclick = () => {
     renderTable();
 };
 
-// Inicial
+// Initial
 renderTable();
 
 ```

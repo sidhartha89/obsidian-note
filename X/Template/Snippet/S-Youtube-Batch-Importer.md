@@ -1,7 +1,7 @@
 
 <%*
 // --- CONFIGURATION ---
-const outputFolder = "V-02-Inspiracoes";
+const outputFolder = "Write/02 References/03.3 Inspirations";
 // --------------------
 
 const notice = (msg) => new Notice(msg, 10000);

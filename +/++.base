@@ -1,6 +1,6 @@
 views:
   - type: table
-    name: Tabela
+    name: Table
     groupBy:
       property: file.folder
       direction: ASC
